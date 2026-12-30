@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>موسوعة مهارات الهلمنث | e3sar07</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--panel2:#1d1d1d;--gold:#d6ad55;--gold2:#f1d48b;--text:#f2eee5;--muted:#b8b0a0;--line:#40351f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#242016 0,#0b0b0b 38%,#070707 100%);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{padding:42px 20px 28px;text-align:center;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#17140d99,transparent)}
+.brand{color:var(--gold);font-weight:bold;letter-spacing:3px;font-size:14px}h1{margin:8px 0;color:var(--gold2);font-size:clamp(27px,5vw,43px)}header p{margin:0 auto;max-width:850px;color:var(--muted)}
+.wrap{max-width:1250px;margin:auto;padding:24px 18px 60px}
+.notice{background:#201b10;border:1px solid #725a2a;border-radius:12px;padding:14px 18px;color:#ead9b1;margin-bottom:22px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:20px 0}
+.stat,.card{background:linear-gradient(145deg,#1b1b1b,#111);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat strong{display:block;color:var(--gold2);font-size:25px}.stat span{color:var(--muted);font-size:13px}
+h2{color:var(--gold2);border-right:4px solid var(--gold);padding-right:12px;margin-top:34px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+input,select{background:#101010;color:var(--text);border:1px solid #66532c;border-radius:9px;padding:12px;font:inherit}
+input{flex:1;min-width:220px}
+table{width:100%;border-collapse:separate;border-spacing:0;background:#111;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:12px 13px;text-align:right;vertical-align:top;border-bottom:1px solid #30291d}
+th{background:#292113;color:var(--gold2);position:sticky;top:0;z-index:1}
+tr:last-child td{border-bottom:0}tbody tr:hover{background:#201b11}
+.en{direction:ltr;unicode-bidi:embed;color:#f2d28a;font-weight:bold;white-space:nowrap}
+.small{font-size:13px;color:var(--muted)}
+.badge{display:inline-block;border:1px solid #725a2a;border-radius:20px;padding:1px 9px;color:#e8ca83;font-size:12px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:13px}
+.card h3{margin:0 0 6px;color:var(--gold2);font-size:18px}.card p{margin:4px 0;color:#d4cbbb}.rank{color:#f0d38d;font-weight:bold}
+footer{text-align:center;padding:24px;color:#8f8778;border-top:1px solid var(--line);font-size:13px}
+@media(max-width:700px){table{display:block;overflow-x:auto;white-space:normal}th{position:static}.wrap{padding:16px 10px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">E3SAR07 • WARFRAME ENCYCLOPEDIA</div>
+ <h1>موسوعة مهارات الهلمنث</h1>
+ <p>دليل للمهارات التي يمكن الحصول عليها من الـWarframes، والمهارات الخاصة التي يفتحها نظام Helminth مع التقدم في رتبته.</p>
+</header>
+<main class="wrap">
+ <div class="notice"><b>معلومة مهمة:</b> رتبة Helminth لا تحدد فتح مهارات الـWarframes التي تحصل عليها بالـSubsume؛ فهذه المهارات تُفتح بإهداء نسخة Warframe الأساسية المناسبة إلى الهلمنث. أما المهارات الخاصة بالهلمنث فلها رتب فتح محددة موضحة أدناه. لا يمكن إهداء نسخ Prime.</div>
+ <section class="stats">
+  <div class="stat"><strong>67</strong><span>إطارًا مدرجًا في قائمة المهارات</span></div>
+  <div class="stat"><strong>13</strong><span>مهارة خاصة بالهلمنث</span></div>
+  <div class="stat"><strong>MR 8</strong><span>متطلب إتاحة نظام الهلمنث</span></div>
+  <div class="stat"><strong>رتبة 3</strong><span>رتبة Entrati المطلوبة لشراء مقطع الهلمنث</span></div>
+ </section>
+
+ <h2>أولًا: مهارات تحصل عليها من الـWarframes</h2>
+ <p class="small">كل إطار يمنح مهارة محددة مسبقًا؛ لا تختار أي مهارة من مهاراته الأربع. ابحث باسم الإطار أو المهارة لتصفية الجدول.</p>
+ <div class="controls">
+  <input id="search" type="search" placeholder="ابحث عن اسم Warframe أو المهارة...">
+  <select id="filter"><option value="">كل المهارات</option><option value="تأثير هجومي">تأثير هجومي</option><option value="تحكم">تحكم بالأعداء</option><option value="دعم">دعم / علاج / طاقة</option><option value="دفاع">دفاع / حماية</option></select>
+ </div>
+ <div style="overflow-x:auto">
+ <table id="frames">
+ <thead><tr><th>#</th><th>الشخصية</th><th>المهارة التي يمنحها الهلمنث</th><th>وظيفتها باختصار</th><th>رتبة فتحها</th></tr></thead>
+ <tbody>
+<tr data-cat="تأثير هجومي"><td>1</td><td><span class="en">Ash</span></td><td><span class="en">Shuriken</span></td><td>قذف شوريكن لإلحاق الضرر؛ ويمكن لتطويرها إزالة الدرع/الدرع المدرع وفق شروطه.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تحكم"><td>2</td><td><span class="en">Atlas</span></td><td><span class="en">Petrify</span></td><td>تحجير الأعداء أمامك؛ ويمكن أن تخدم في تجميع الموارد عبر Ore Gaze، مع ملاحظة أن الهلمنث لا يمنح Rubble.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تحكم"><td>3</td><td><span class="en">Banshee</span></td><td><span class="en">Silence</span></td><td>تعطيل قدرات الأعداء وإرباكهم ضمن نطاق التأثير.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تحكم"><td>4</td><td><span class="en">Baruuk</span></td><td><span class="en">Lull</span></td><td>إدخال الأعداء في النوم لوقفهم مؤقتًا.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تأثير هجومي"><td>5</td><td><span class="en">Brysko</span></td><td><span class="en">Deadman's Hand</span></td><td>رمي بطاقات Portau موجهة تُحدث ضررًا كهربائيًا وضربة برق إضافية.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تأثير هجومي"><td>6</td><td><span class="en">Caliban</span></td><td><span class="en">Sentient Wrath</span></td><td>إطلاق موجة أمامية ترفع الأعداء وتزيد الضرر الذي يتلقونه؛ نسخة الهلمنث معدّلة ولا تمنح تأثير Tau.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="دفاع"><td>7</td><td><span class="en">Chroma</span></td><td><span class="en">Elemental Ward</span></td><td>منح تأثير دفاعي/هجومي عنصري يتحدد بلون الطاقة الأساسي للإطار.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="دعم"><td>8</td><td><span class="en">Citrine</span></td><td><span class="en">Fractured Blast</span></td><td>إصابة الأعداء بشظايا؛ وقد تنتج كرات صحة وطاقة، مع تقليل بعض القيم في نسخة الهلمنث.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="دفاع"><td>9</td><td><span class="en">Cyte-09</span></td><td><span class="en">Evade</span></td><td>مساعدة على تفادي الهجمات مع تأثير التخفي/الاستعادة وفق آلية المهارة؛ مدة نسخة الهلمنث محدودة.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تأثير هجومي"><td>10</td><td><span class="en">Dagath</span></td><td><span class="en">Wyrd Scythes</span></td><td>إطلاق مناجل تصيب الأعداء وتطبق تأثيرات ضرر وإبطاء.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تأثير هجومي"><td>11</td><td><span class="en">Dante</span></td><td><span class="en">Dark Verse</span></td><td>إطلاق موجة من طاقة الفراغ تُلحق ضرر Slash بالأعداء أمامك.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تأثير هجومي"><td>12</td><td><span class="en">Ember</span></td><td><span class="en">Fire Blast</span></td><td>موجة نارية تصيب الأعداء وتخفض دروعهم؛ نسخة الهلمنث لها حدود خاصة.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تحكم"><td>13</td><td><span class="en">Equinox</span></td><td><span class="en">Rest & Rage</span></td><td>اختيار تأثير النوم أو زيادة قابلية العدو لتلقي الضرر وفق لون الطاقة الأساسي.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تحكم"><td>14</td><td><span class="en">Excalibur</span></td><td><span class="en">Radial Blind</span></td><td>إعماء الأعداء المحيطين مؤقتًا.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="دفاع"><td>15</td><td><span class="en">Follie</span></td><td><span class="en">Self Portrait</span></td><td>تفعيل تأثير دفاعي مرتبط بآلية الحبر؛ نسخة الهلمنث محدودة في تقليل الضرر ولا تطبق Inkblot على الأعداء.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تأثير هجومي"><td>16</td><td><span class="en">Frost</span></td><td><span class="en">Ice Wave</span></td><td>إطلاق موجة جليدية لإلحاق ضرر بارد وإبطاء الأعداء.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تحكم"><td>17</td><td><span class="en">Gara</span></td><td><span class="en">Spectrorage</span></td><td>إنشاء مرآة تجذب انتباه الأعداء؛ ويمكن لتطويرها دعم استعادة الطاقة.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="دعم"><td>18</td><td><span class="en">Garuda</span></td><td><span class="en">Blood Altar</span></td><td>تثبيت عدو على مذبح لاستعادة الصحة لك وللحلفاء القريبين.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تأثير هجومي"><td>19</td><td><span class="en">Gauss</span></td><td><span class="en">Thermal Sunder</span></td><td>إطلاق مجال حراري بارد أو ناري؛ نسخة الهلمنث معدّلة في الضرر والتفاعل مع Heat.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="دعم"><td>20</td><td><span class="en">Grendel</span></td><td><span class="en">Nourish</span></td><td>تعزيز استعادة الطاقة وإضافة ضرر Viral للأسلحة؛ نسخة الهلمنث لا تمنح الشفاء الذاتي الأصلي.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تأثير هجومي"><td>21</td><td><span class="en">Gyre</span></td><td><span class="en">Coil Horizon</span></td><td>إطلاق كرة كهربائية يمكن تفجيرها لإلحاق الضرر وجذب/إعاقة الأعداء.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="دعم"><td>22</td><td><span class="en">Harrow</span></td><td><span class="en">Condemn</span></td><td>إطلاق موجة تقيد الأعداء وتمنح دروعًا عند إصابتهم.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="دفاع"><td>23</td><td><span class="en">Hildryn</span></td><td><span class="en">Pillage</span></td><td>سحب الدروع من الأعداء وتنظيف التأثيرات السلبية؛ تستهلك طاقة عند استخدامها عبر الهلمنث.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تأثير هجومي"><td>24</td><td><span class="en">Hydroid</span></td><td><span class="en">Tempest Barrage</span></td><td>استدعاء وابل من المقذوفات لإصابة الأعداء وإرباكهم.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تحكم"><td>25</td><td><span class="en">Inaros</span></td><td><span class="en">Desiccation</span></td><td>موجة رملية تعمي الأعداء وتفتحهم لهجمات إنهاء قريبة.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="دعم"><td>26</td><td><span class="en">Ivara</span></td><td><span class="en">Quiver</span></td><td>إطلاق سهم؛ نسخة الهلمنث تتيح سهم التخفي وسهم التشتيت، ولا تشمل سهم النوم أو الحبل.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تأثير هجومي"><td>27</td><td><span class="en">Jade</span></td><td><span class="en">Ophanim Eyes</span></td><td>إطلاق أشعة تستهدف الأعداء وتؤثر فيهم بالنار وتخفض دفاعهم؛ لا يمكنها إحياء الحلفاء في نسخة الهلمنث.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تحكم"><td>28</td><td><span class="en">Khora</span></td><td><span class="en">Ensnare</span></td><td>تقييد عدو وجذب الأعداء القريبين إليه.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="دفاع"><td>29</td><td><span class="en">Koumei</span></td><td><span class="en">Omamori</span></td><td>اكتساب تمائم توفر فرصة للحماية/الاستعادة؛ نسخة الهلمنث لا تمنح حالة عدم الضرر الأصلية.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تأثير هجومي"><td>30</td><td><span class="en">Kullervo</span></td><td><span class="en">Wrathful Advance</span></td><td>اندفاع/انتقال إلى عدو مع تعزيز فرصة الضربة الحرجة للسلاح القتالي؛ المدى والقيم مخفضة في نسخة الهلمنث.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تأثير هجومي"><td>31</td><td><span class="en">Lavos</span></td><td><span class="en">Vial Rush</span></td><td>اندفاع يترك أثرًا جليديًا ويصيب الأعداء بالبرد؛ لا تتضمن نسخة الهلمنث آلية دمج العنصر الأصلية.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تحكم"><td>32</td><td><span class="en">Limbo</span></td><td><span class="en">Banish</span></td><td>إرسال الأعداء إلى الـRift وإبعادهم عن ساحة القتال العادية.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تحكم"><td>33</td><td><span class="en">Loki</span></td><td><span class="en">Decoy</span></td><td>إنشاء نسخة وهمية تجذب انتباه الأعداء.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تحكم"><td>34</td><td><span class="en">Mag</span></td><td><span class="en">Pull</span></td><td>جذب الأعداء نحوك.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تأثير هجومي"><td>35</td><td><span class="en">Mesa</span></td><td><span class="en">Shooting Gallery</span></td><td>تعزيز ضرر السلاح وإعاقة الأعداء القريبين بالتناوب.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تأثير هجومي"><td>36</td><td><span class="en">Mirage</span></td><td><span class="en">Eclipse</span></td><td>منح تعزيز ضرر أو تقليل ضرر بحسب ظروف الإضاءة؛ نسخة الهلمنث أضعف ومقيدة بقاعدة مهارات تعزيز الضرر.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تحكم"><td>37</td><td><span class="en">Narin</span></td><td><span class="en">Neote</span></td><td>مهارة تحكم/دعم ذات تأثيري Cold وPuncture بحسب بيانات القائمة الحالية.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تحكم"><td>38</td><td><span class="en">Nekros</span></td><td><span class="en">Terrify</span></td><td>إخافة الأعداء وخفض دروعهم.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="دعم"><td>39</td><td><span class="en">Nezha</span></td><td><span class="en">Fire Walker</span></td><td>زيادة سرعة الحركة وترك أثر ناري وتنظيف بعض التأثيرات السلبية.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تحكم"><td>40</td><td><span class="en">Nidus</span></td><td><span class="en">Larva</span></td><td>إنشاء كتلة تسحب الأعداء القريبين وتجمعهم؛ المدى أقل في نسخة الهلمنث.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="دعم"><td>41</td><td><span class="en">Nokko</span></td><td><span class="en">Brightbonnet</span></td><td>منح تعزيز للقوة واستعادة الطاقة؛ القيم مخفضة في نسخة الهلمنث.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="دفاع"><td>42</td><td><span class="en">Nova</span></td><td><span class="en">Null Star</span></td><td>إنشاء جسيمات حولك لتقليل الضرر؛ سقف تقليل الضرر أقل في نسخة الهلمنث.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تحكم"><td>43</td><td><span class="en">Nyx</span></td><td><span class="en">Mind Control</span></td><td>السيطرة على عدو ليقاتل إلى جانبك.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تأثير هجومي"><td>44</td><td><span class="en">Oberon</span></td><td><span class="en">Smite</span></td><td>ضرب عدو بطاقة إشعاعية ونشر مقذوفات على الأعداء؛ نسخة الهلمنث محدودة في سقف الضرر النسبي.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تحكم"><td>45</td><td><span class="en">Octavia</span></td><td><span class="en">Resonator</span></td><td>إطلاق جهاز متحرك يجذب انتباه الأعداء ويتحرك وفق إيقاع Mandachord الافتراضي.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تحكم"><td>46</td><td><span class="en">Oraxia</span></td><td><span class="en">Webbed Embrace</span></td><td>إطلاق شبكة/تأثير يقيّد الأعداء ويمنح دعمًا هجوميًا؛ المدى مخفض في نسخة الهلمنث.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="دعم"><td>47</td><td><span class="en">Protea</span></td><td><span class="en">Dispensary</span></td><td>نشر محطة توفر ذخيرة معززة وكرات صحة وطاقة؛ مدة نسخة الهلمنث أقل.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تأثير هجومي"><td>48</td><td><span class="en">Qorvex</span></td><td><span class="en">Chyrinka Pillar</span></td><td>إنشاء عمود إشعاعي يضر الأعداء ويعيقهم.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="دعم"><td>49</td><td><span class="en">Revenant</span></td><td><span class="en">Reave</span></td><td>اندفاع عبر الأعداء لسرقة الصحة والدروع/الحماية وفق نوع الهدف.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تأثير هجومي"><td>50</td><td><span class="en">Rhino</span></td><td><span class="en">Roar</span></td><td>تعزيز الضرر الذي تسببه أنت وحلفاؤك؛ نسخة الهلمنث مخفضة ومقيدة بقاعدة مهارات تعزيز الضرر.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="دعم"><td>51</td><td><span class="en">Saryn</span></td><td><span class="en">Molt</span></td><td>ترك نسخة تمويه تجذب الأعداء وتزيد سرعة الحركة، ويمكنها استعادة الصحة مع التطوير المناسب.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="دعم"><td>52</td><td><span class="en">Sevagoth</span></td><td><span class="en">Gloom</span></td><td>إنشاء هالة تبطئ الأعداء وتستعيد صحتك عند إلحاق الضرر بهم.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="دفاع"><td>53</td><td><span class="en">Sirius & Orion</span></td><td><span class="en">Jade Stars Astral Shell</span></td><td>إنشاء طُعم/قذيفة مرتبطة بمهارة Jade Stars؛ لا تستخدم لتبديل الإطار.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="دفاع"><td>54</td><td><span class="en">Styanax</span></td><td><span class="en">Tharros Strike</span></td><td>ضربة أمامية تخفض دفاع الأعداء وتستعيد دروعك.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تأثير هجومي"><td>55</td><td><span class="en">Temple</span></td><td><span class="en">Pyrotechnics</span></td><td>هجوم ناري/انفجاري يسبب أنواع ضرر متعددة.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تحكم"><td>56</td><td><span class="en">Titania</span></td><td><span class="en">Spellbind</span></td><td>رفع الأعداء وتعطيلهم ومنح حصانة من حالات الإعاقة لك وللحلفاء المتأثرين.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="دعم"><td>57</td><td><span class="en">Trinity</span></td><td><span class="en">Well of Life</span></td><td>تعليق عدو وتوفير استعادة للصحة؛ نسخة الهلمنث تتضمن فترة انتظار أطول لآلية النجاة.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="دعم"><td>58</td><td><span class="en">Uriel</span></td><td><span class="en">Remedium</span></td><td>تأثير علاجي ودفاعي يستعيد الصحة والدروع وينظف الحالات السلبية؛ نسخة الهلمنث مخفضة ولا تشمل Gulphagor.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تأثير هجومي"><td>59</td><td><span class="en">Valkyr</span></td><td><span class="en">Warcry</span></td><td>تعزيز سرعة الهجوم القتالي والدرع؛ القيم مخفضة في نسخة الهلمنث.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تحكم"><td>60</td><td><span class="en">Vauban</span></td><td><span class="en">Tesla Nervos</span></td><td>إطلاق وحدات كهربائية تلاحق الأعداء وتسبب ضررًا/إعاقة.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تأثير هجومي"><td>61</td><td><span class="en">Volt</span></td><td><span class="en">Shock</span></td><td>إطلاق صاعقة كهربائية تصيب العدو وتنتقل إلى أهداف قريبة.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="دعم"><td>62</td><td><span class="en">Voruna</span></td><td><span class="en">Lycath's Hunt</span></td><td>تعزيز الحصول على كرات الصحة والطاقة عند قتل الأعداء بشروط المهارة؛ نسخة الهلمنث لا تتضمن بعض خصائصها الأصلية.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تأثير هجومي"><td>63</td><td><span class="en">Wisp</span></td><td><span class="en">Breach Surge</span></td><td>فتح شق يسبب العمى ويطلق شرارات هجومية من الأعداء المصابين.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="دفاع"><td>64</td><td><span class="en">Wukong</span></td><td><span class="en">Defy</span></td><td>الدخول في وضع صد/مقاومة الهجمات ثم إطلاق الضرر المتراكم؛ نسخة الهلمنث لها سقف درع إضافي محدود.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تأثير هجومي"><td>65</td><td><span class="en">Xaku</span></td><td><span class="en">Xata's Whisper</span></td><td>إضافة ضرر Void إلى أسلحتك؛ يخضع لقاعدة عدم جمع أكثر من تعزيز ضرر محدد على الإطار.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تأثير هجومي"><td>66</td><td><span class="en">Yareli</span></td><td><span class="en">Aquablades</span></td><td>استدعاء شفرات مائية تدور حولك وتسبب ضرر Slash للأعداء القريبين.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+<tr data-cat="تحكم"><td>67</td><td><span class="en">Zephyr</span></td><td><span class="en">Airburst</span></td><td>إطلاق دفعة هوائية؛ يمكن استخدامها لجذب الأعداء أو دفعهم/تفجيرهم بحسب طريقة الإلقاء.</td><td><span class="badge">لا تتطلب رتبة Helminth محددة</span><div class="small">تُفتح بعد إهداء الإطار الأساسي المناسب</div></td></tr>
+</tbody></table></div>
+ <h2>ثانيًا: المهارات الخاصة بنظام Helminth</h2>
+ <p class="small">هذه المهارات لا تأتي من إهداء Warframe؛ بل تُفتح عند رفع رتبة الهلمنث. رتبة الفتح أدناه هي رتبة Helminth وليست Mastery Rank.</p>
+ <div class="grid">
+<article class="card"><h3><span class="en">Empower</span></h3><p>تعزيز قوة المهارة التالية التي تستخدمها.</p><p class="rank">رتبة Helminth المطلوبة: 0</p></article>
+<article class="card"><h3><span class="en">Infested Mobility</span></h3><p>زيادة سرعة الحركة والباركور.</p><p class="rank">رتبة Helminth المطلوبة: 0</p></article>
+<article class="card"><h3><span class="en">Master's Summons</span></h3><p>علاج المرافق واستدعاؤه إلى جانبك.</p><p class="rank">رتبة Helminth المطلوبة: 0</p></article>
+<article class="card"><h3><span class="en">Rebuild Shields</span></h3><p>استعادة الدروع فورًا.</p><p class="rank">رتبة Helminth المطلوبة: 2</p></article>
+<article class="card"><h3><span class="en">Perspicacity</span></h3><p>إنجاح عملية الاختراق التالية تلقائيًا.</p><p class="rank">رتبة Helminth المطلوبة: 3</p></article>
+<article class="card"><h3><span class="en">Energized Munitions</span></h3><p>رفع كفاءة استهلاك الذخيرة للأسلحة لفترة.</p><p class="rank">رتبة Helminth المطلوبة: 5</p></article>
+<article class="card"><h3><span class="en">Marked For Death</span></h3><p>إيقاف عدو؛ ثم نقل جزء من الضرر التالي الذي تلحقه به إلى الأعداء المحيطين.</p><p class="rank">رتبة Helminth المطلوبة: 6</p></article>
+<article class="card"><h3><span class="en">Expedite Suffering</span></h3><p>جمع ضرر تأثيرات Slash وToxin المتراكمة على الأعداء في دفعة ضرر واحدة.</p><p class="rank">رتبة Helminth المطلوبة: 9</p></article>
+<article class="card"><h3><span class="en">Parasitic Armor</span></h3><p>استهلاك الدروع لتحويلها إلى زيادة في Armor لفترة.</p><p class="rank">رتبة Helminth المطلوبة: 11</p></article>
+<article class="card"><h3><span class="en">Hideous Resistance</span></h3><p>منحك مناعة ضد تأثيرات الحالات السلبية.</p><p class="rank">رتبة Helminth المطلوبة: 12</p></article>
+<article class="card"><h3><span class="en">Voracious Metastasis</span></h3><p>استهلاك الطاقة لعلاجك ومنح الحلفاء طاقة مساوية وفق آلية المهارة.</p><p class="rank">رتبة Helminth المطلوبة: 13</p></article>
+<article class="card"><h3><span class="en">Sickening Pulse</span></h3><p>إطلاق نبضة تضيف تكدسات إلى تأثيرات الحالة الموجودة على الأعداء، مع قواعد خاصة لبعض التأثيرات.</p><p class="rank">رتبة Helminth المطلوبة: 14</p></article>
+<article class="card"><h3><span class="en">Golden Instinct</span></h3><p>إطلاق شرارة Void تتجه نحو أقرب Medallion أو Ayatan Sculpture أو صندوق نادر أو Kuria/Fragment غير ممسوح.</p><p class="rank">رتبة Helminth المطلوبة: 15</p></article>
+</div>
+ <h2>ثالثًا: متطلبات فتح النظام</h2>
+ <div class="card">
+  <p>• Mastery Rank 8 على الأقل.</p>
+  <p>• الوصول إلى رتبة 3 مع Syndicate الخاص بعائلة Entrati على Deimos لشراء Helminth Segment من Son.</p>
+  <p>• إهداء الإطار الأساسي يفتح المهارة المحددة لذلك الإطار بصورة دائمة في قائمة Helminth. لا يمكن إهداء نسخة Prime.</p>
+  <p>• يمكن حقن مهارة واحدة في الإطار المستهدف، واستبدال إحدى مهاراته؛ ويمكن إزالة الحقن لاحقًا.</p>
+ </div>
+ <h2>ملاحظات مهمة</h2>
+ <div class="notice">
+  أسماء المهارات الإنجليزية هي المرجع لتسهيل مطابقتها داخل اللعبة. الأوصاف العربية هنا موجزة للتعريف وليست ترجمة حرفية كاملة لنصوص اللعبة. قد تختلف بعض المهارات عند نقلها إلى Helminth عن نسختها الأصلية، وقد أُشير إلى ذلك في الوصف. راجع ملاحظات التحديث داخل اللعبة عند صدور تغييرات جديدة.
+ </div>
+</main>
+<footer>e3sar07 • موسوعة Warframe العربية</footer>
+<script>
+const search=document.getElementById('search'), filter=document.getElementById('filter');
+function apply(){const q=search.value.trim().toLowerCase(), f=filter.value;
+document.querySelectorAll('#frames tbody tr').forEach(row=>{
+ const matchText=row.innerText.toLowerCase().includes(q);
+ const matchCat=!f||row.dataset.cat===f;
+ row.style.display=matchText&&matchCat?'':'none';
+});}
+search.addEventListener('input',apply);filter.addEventListener('change',apply);
+</script>
+</body></html>
