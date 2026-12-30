@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>e3sar07 | مكتبة الأدلة</title>
+  <style>
+    :root {
+      --gold: #d7ad55;
+      --gold-light: #f4d88e;
+      --bg: #080808;
+      --panel: #121212;
+      --muted: #aaa29a;
+      --line: rgba(215,173,85,.28);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: #f5f1e8;
+      font-family: Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(ellipse at 50% -20%, rgba(160,115,35,.22), transparent 55%),
+        linear-gradient(145deg, #050505, #111 55%, #080808);
+    }
+    .page { width: min(1220px, 94%); margin: auto; padding: 30px 0 22px; }
+    header {
+      text-align: center; padding: 28px 18px 25px;
+      border: 1px solid var(--line); border-radius: 22px;
+      background: linear-gradient(135deg, rgba(30,25,16,.96), rgba(12,12,12,.96));
+      box-shadow: 0 18px 55px rgba(0,0,0,.45), inset 0 1px rgba(255,255,255,.04);
+      position: relative; overflow: hidden;
+    }
+    header:before, header:after {
+      content: ""; position: absolute; width: 180px; height: 180px;
+      border: 1px solid rgba(215,173,85,.12); border-radius: 50%;
+      top: -110px;
+    }
+    header:before { right: -60px; } header:after { left: -60px; }
+    .brand {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 66px; height: 66px; border-radius: 18px;
+      border: 1px solid var(--gold); color: var(--gold-light);
+      font-size: 25px; font-weight: 900; letter-spacing: -2px;
+      background: linear-gradient(145deg,#292012,#090909);
+      box-shadow: 0 0 25px rgba(215,173,85,.13);
+      direction: ltr;
+    }
+    h1 { margin: 14px 0 7px; color: var(--gold-light); font-size: clamp(27px,4vw,42px); }
+    .subtitle { color: #c9c0b1; margin: 0; font-size: 15px; }
+    .channel {
+      display: inline-block; margin-top: 19px; padding: 11px 22px;
+      border-radius: 999px; color: #17120a; font-weight: bold;
+      text-decoration: none; background: linear-gradient(110deg,#b98b36,#f5dc98,#c49a4b);
+      box-shadow: 0 5px 22px rgba(215,173,85,.18); transition: .2s;
+    }
+    .channel:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .section-title { margin: 28px 4px 14px; color: var(--gold-light); font-size: 19px; }
+    .buttons {
+      display: grid; grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 12px;
+    }
+    .top-nav { display:flex; align-items:stretch; gap:10px; }
+    .home-btn {
+      flex:0 0 auto; min-width:132px; border:1px solid var(--gold);
+      border-radius:15px; padding:12px 16px; color:#17120a; font:inherit;
+      font-weight:bold; cursor:pointer; background:linear-gradient(110deg,#b98b36,#f5dc98,#c49a4b);
+    }
+    .top-nav .buttons { flex:1; }
+    body.reader-mode { background:#080808; overflow:hidden; }
+    body.reader-mode .page { width:100%; max-width:none; padding:0; margin:0; }
+    body.reader-mode header, body.reader-mode .section-title, body.reader-mode footer,
+    body.reader-mode .viewer-bar, body.reader-mode .welcome { display:none !important; }
+    body.reader-mode .top-nav {
+      position:fixed; z-index:1000; top:0; right:0; left:0; height:auto;
+      padding:8px 10px; background:rgba(8,8,8,.97);
+      border-bottom:1px solid var(--line); box-shadow:0 5px 20px #000;
+    }
+    body.reader-mode .top-nav .buttons { display:flex; gap:7px; }
+    body.reader-mode .guide { min-height:42px; padding:8px 12px; border-radius:9px; flex:1; }
+    body.reader-mode .guide .icon { display:none; }
+    body.reader-mode .guide .name { font-size:13px; }
+    body.reader-mode .home-btn { min-height:42px; border-radius:9px; }
+    body.reader-mode .viewer {
+      position:fixed; top:59px; right:0; bottom:0; left:0; margin:0;
+      border:0; border-radius:0; box-shadow:none; overflow:hidden;
+    }
+    body.reader-mode iframe { width:100%; height:100%; min-height:0; }
+    body.reader-mode .screen-btn { display:none; }
+    .guide {
+      min-height: 92px; border: 1px solid var(--line); border-radius: 15px;
+      background: linear-gradient(145deg,#191713,#101010);
+      color: #eee6d7; cursor: pointer; padding: 15px 10px;
+      font: inherit; transition: .2s; text-align: center;
+    }
+    .guide:hover, .guide.active {
+      border-color: var(--gold); transform: translateY(-3px);
+      background: linear-gradient(145deg,#2a2112,#111);
+      box-shadow: 0 8px 24px rgba(0,0,0,.35), 0 0 18px rgba(215,173,85,.08);
+    }
+    .guide .icon { display:block; font-size: 23px; margin-bottom: 8px; }
+    .guide .name { font-weight: bold; font-size: 14px; }
+    .viewer {
+      margin-top: 20px; border: 1px solid var(--line); border-radius: 18px;
+      overflow: hidden; background: #101010; box-shadow: 0 15px 45px rgba(0,0,0,.38);
+    }
+    .viewer-bar {
+      min-height: 52px; display:flex; align-items:center; justify-content:space-between;
+      gap: 12px; padding: 10px 15px; background: #17140e;
+      border-bottom: 1px solid var(--line);
+    }
+    #currentTitle { color: var(--gold-light); font-weight: bold; }
+    .screen-btn {
+      color: #e8d4a8; border: 1px solid var(--line); background: #211b10;
+      border-radius: 8px; padding: 8px 12px; cursor:pointer; font:inherit;
+    }
+    iframe { display:block; width:100%; height: min(76vh, 850px); min-height: 520px; border:0; background:white; }
+    .welcome[hidden], iframe[hidden] { display: none !important; }
+    .welcome {
+      min-height: 520px; display:grid; place-content:center; text-align:center;
+      padding:30px; background: radial-gradient(circle at center, #211a0e, #0b0b0b 65%);
+    }
+    .welcome strong { color:var(--gold-light); font-size: clamp(24px,4vw,38px); }
+    .welcome p { color:var(--muted); line-height:1.9; max-width:620px; }
+    footer {
+      text-align:center; color:#8f887d; font-size:12px; line-height:1.9;
+      padding:20px 10px 4px;
+    }
+    footer b { color:var(--gold); }
+    @media (max-width: 850px) { .buttons { grid-template-columns: repeat(3,1fr); } }
+    @media (max-width: 700px) {
+      body.reader-mode .top-nav { overflow-x:auto; }
+      body.reader-mode .top-nav .buttons { flex:0 0 auto; }
+      body.reader-mode .guide { min-width:105px; }
+      body.reader-mode .home-btn { min-width:112px; }
+    }
+    @media (max-width: 520px) {
+      .page { width:94%; padding-top:14px; }
+      .buttons { grid-template-columns: repeat(2,1fr); gap:8px; }
+      .guide { min-height:82px; }
+      iframe { min-height:430px; height:68vh; }
+      .welcome { min-height:430px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="brand" aria-label="e3sar07">E7</div>
+      <h1>مكتبة أدلة إعصار</h1>
+      <p class="subtitle">بوابتك إلى الشروحات والأدلة — e3sar07</p>
+      <!-- ضع رابط قناتك الحقيقي مكان CHANNEL_URL_HERE -->
+      <a class="channel" href="https://www.youtube.com/c/e3sar07/videos" target="_blank" rel="noopener noreferrer">▶ زيارة قناتي على YouTube</a>
+    </header>
+
+    <h2 class="section-title">اختر الدليل الذي تريد فتحه</h2>
+    <nav class="top-nav" aria-label="التنقل بين الأدلة">
+      <button class="home-btn" id="homeBtn" type="button">⌂ الصفحة الرئيسية</button>
+      <div class="buttons" aria-label="قائمة الأدلة">
+      <button class="guide" data-file="filse/archon_shard.html" data-title="دليل Archon Shard"><span class="icon">💎</span><span class="name">Archon Shard</span></button>
+      <button class="guide" data-file="filse/damage.html" data-title="دليل الضرر"><span class="icon">⚔️</span><span class="name">دليل الضرر</span></button>
+      <button class="guide" data-file="filse/mod.html" data-title="دليل المودات"><span class="icon">🧩</span><span class="name">دليل المودات</span></button>
+      <button class="guide" data-file="filse/arcan.html" data-title="موسوعة الأركينات"><span class="icon">📚</span><span class="name">موسوعة الأركينات</span></button>
+      </div>
+    </nav>
+
+    <section class="viewer" aria-label="عارض الأدلة">
+      <div class="viewer-bar">
+        <span id="currentTitle">مساحة عرض الأدلة</span>
+        <button class="screen-btn" id="fullscreenBtn" type="button">⛶ ملء الشاشة</button>
+      </div>
+      <div class="welcome" id="welcome">
+        <strong>مرحبًا بك في مكتبة إعصار</strong>
+        <p>اختر أحد الأدلة من الأزرار أعلاه لعرضه هنا داخل إطار مستقل، مع بقاءك في الصفحة الرئيسية.</p>
+      </div>
+      <iframe id="guideFrame" title="صفحة الدليل المختارة" hidden></iframe>
+    </section>
+
+    <footer>
+      <div>© <b>e3sar07 – إعصار</b> — جميع الحقوق محفوظة.</div>
+      <div>المحتوى والأدلة مخصصة للتعريف والشرح، ويُمنع نسخها أو إعادة نشرها دون إذن صاحبها.</div>
+    </footer>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.guide');
+    const frame = document.getElementById('guideFrame');
+    const welcome = document.getElementById('welcome');
+    const title = document.getElementById('currentTitle');
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        buttons.forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+        frame.src = button.dataset.file;
+        frame.hidden = false;
+        welcome.hidden = true;
+        title.textContent = button.dataset.title;
+        document.body.classList.add('reader-mode');
+      });
+    });
+
+    document.getElementById('homeBtn').addEventListener('click', () => {
+      document.body.classList.remove('reader-mode');
+      buttons.forEach(item => item.classList.remove('active'));
+      frame.removeAttribute('src');
+      frame.hidden = true;
+      welcome.hidden = false;
+      title.textContent = 'مساحة عرض الأدلة';
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('fullscreenBtn').addEventListener('click', async () => {
+      const viewer = document.querySelector('.viewer');
+      try {
+        if (!document.fullscreenElement) await viewer.requestFullscreen();
+        else await document.exitFullscreen();
+      } catch (error) {
+        title.textContent = 'تعذر تشغيل وضع ملء الشاشة في هذا المتصفح';
+      }
+    });
+  </script>
+</body>
+</html>
