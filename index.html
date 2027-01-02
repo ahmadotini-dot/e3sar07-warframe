@@ -71,36 +71,60 @@
     body.reader-mode header, body.reader-mode .section-title, body.reader-mode footer,
     body.reader-mode .viewer-bar, body.reader-mode .welcome { display:none !important; }
     body.reader-mode .top-nav {
-      position:fixed; z-index:1000; top:0; right:0; left:0; height:auto;
-      padding:8px 10px; background:rgba(8,8,8,.97);
-      border-bottom:1px solid var(--line); box-shadow:0 5px 20px #000;
+      position:fixed; z-index:1000; top:0; right:0; left:0; height:62px;
+      display:flex; align-items:center; gap:9px; padding:8px 12px;
+      background:rgba(8,8,8,.98); border-bottom:1px solid var(--line);
+      box-shadow:0 5px 20px #000;
     }
-    body.reader-mode .top-nav .buttons { display:flex; gap:7px; }
-    body.reader-mode .guide { min-height:42px; padding:8px 12px; border-radius:9px; flex:1; }
+    /* شريط تنقل أفقي قابل للتمرير حتى تبقى جميع الأدلة متاحة */
+    body.reader-mode .top-nav .buttons {
+      display:flex; flex:1 1 auto; min-width:0; gap:8px;
+      overflow-x:auto; overflow-y:hidden; padding:2px 2px 7px;
+      scrollbar-width:thin; scrollbar-color:var(--gold) #211b10;
+      overscroll-behavior-x:contain; scroll-behavior:smooth;
+    }
+    body.reader-mode .top-nav .buttons::-webkit-scrollbar { height:5px; }
+    body.reader-mode .top-nav .buttons::-webkit-scrollbar-track { background:#211b10; border-radius:9px; }
+    body.reader-mode .top-nav .buttons::-webkit-scrollbar-thumb { background:var(--gold); border-radius:9px; }
+    body.reader-mode .guide {
+      min-height:39px; min-width:max-content; flex:0 0 auto;
+      padding:8px 14px; border-radius:10px; white-space:nowrap;
+    }
+    body.reader-mode .guide:hover, body.reader-mode .guide.active { transform:none; }
     body.reader-mode .guide .icon { display:none; }
     body.reader-mode .guide .name { font-size:13px; }
-    body.reader-mode .home-btn { min-height:42px; border-radius:9px; }
+    body.reader-mode .home-btn {
+      flex:0 0 auto; min-width:120px; min-height:42px;
+      padding:8px 12px; border-radius:10px; white-space:nowrap;
+    }
     body.reader-mode .viewer {
-      position:fixed; top:59px; right:0; bottom:0; left:0; margin:0;
+      position:fixed; top:62px; right:0; bottom:0; left:0; margin:0;
       border:0; border-radius:0; box-shadow:none; overflow:hidden;
     }
     body.reader-mode iframe { width:100%; height:100%; min-height:0; }
     body.reader-mode .screen-btn { display:none; }
     .guide {
-      min-height: 92px; border: 1px solid var(--line); border-radius: 15px;
+      min-height: 76px; border: 1px solid var(--line); border-radius: 15px;
       background: linear-gradient(145deg,#191713,#101010);
-      color: #eee6d7; cursor: pointer; padding: 15px 10px;
+      color: #eee6d7; cursor: pointer; padding: 11px 10px;
       font: inherit; transition: .2s; text-align: center;
+    }
+    .guide.coming-soon { position: relative; border-style: dashed; }
+    .guide.coming-soon::after {
+      content: "قريبًا"; position: absolute; top: 7px; left: 8px;
+      padding: 3px 7px; border: 1px solid rgba(215,173,85,.35);
+      border-radius: 999px; color: var(--gold-light); background: rgba(8,8,8,.72);
+      font-size: 10px; font-weight: bold;
     }
     .guide:hover, .guide.active {
       border-color: var(--gold); transform: translateY(-3px);
       background: linear-gradient(145deg,#2a2112,#111);
       box-shadow: 0 8px 24px rgba(0,0,0,.35), 0 0 18px rgba(215,173,85,.08);
     }
-    .guide .icon { display:block; font-size: 23px; margin-bottom: 8px; }
+    .guide .icon { display:block; font-size: 21px; margin-bottom: 5px; }
     .guide .name { font-weight: bold; font-size: 14px; }
     .viewer {
-      margin-top: 20px; border: 1px solid var(--line); border-radius: 18px;
+      margin-top: 14px; border: 1px solid var(--line); border-radius: 18px;
       overflow: hidden; background: #101010; box-shadow: 0 15px 45px rgba(0,0,0,.38);
     }
     .viewer-bar {
@@ -116,8 +140,8 @@
     iframe { display:block; width:100%; height: min(76vh, 850px); min-height: 520px; border:0; background:white; }
     .welcome[hidden], iframe[hidden] { display: none !important; }
     .welcome {
-      min-height: 520px; display:grid; place-content:center; text-align:center;
-      padding:30px; background: radial-gradient(circle at center, #211a0e, #0b0b0b 65%);
+      min-height: 190px; display:grid; place-content:center; text-align:center;
+      padding:22px 30px; background: radial-gradient(circle at center, #211a0e, #0b0b0b 65%);
     }
     .welcome strong { color:var(--gold-light); font-size: clamp(24px,4vw,38px); }
     .welcome p { color:var(--muted); line-height:1.9; max-width:620px; }
@@ -128,17 +152,18 @@
     footer b { color:var(--gold); }
     @media (max-width: 850px) { .buttons { grid-template-columns: repeat(3,1fr); } }
     @media (max-width: 700px) {
-      body.reader-mode .top-nav { overflow-x:auto; }
-      body.reader-mode .top-nav .buttons { flex:0 0 auto; }
-      body.reader-mode .guide { min-width:105px; }
-      body.reader-mode .home-btn { min-width:112px; }
+      body.reader-mode .top-nav { gap:7px; padding:7px 8px; height:58px; }
+      body.reader-mode .top-nav .buttons { flex:1 1 auto; min-width:0; }
+      body.reader-mode .guide { min-width:max-content; padding:8px 11px; }
+      body.reader-mode .home-btn { min-width:105px; padding:8px 9px; }
+      body.reader-mode .viewer { top:58px; }
     }
     @media (max-width: 520px) {
       .page { width:94%; padding-top:14px; }
       .buttons { grid-template-columns: repeat(2,1fr); gap:8px; }
-      .guide { min-height:82px; }
+      .guide { min-height:70px; }
       iframe { min-height:430px; height:68vh; }
-      .welcome { min-height:430px; }
+      .welcome { min-height:170px; padding:18px; }
     }
   </style>
 </head>
@@ -158,8 +183,19 @@
       <div class="buttons" aria-label="قائمة الأدلة">
       <button class="guide" data-file="filse/archon_shard.html" data-title="دليل Archon Shard"><span class="icon">💎</span><span class="name">Archon Shard</span></button>
       <button class="guide" data-file="filse/damage.html" data-title="دليل الضرر"><span class="icon">⚔️</span><span class="name">دليل الضرر</span></button>
-      <button class="guide" data-file="filse/mod.html" data-title="دليل المودات"><span class="icon">🧩</span><span class="name">دليل المودات</span></button>
       <button class="guide" data-file="filse/augment_mod.html" data-title="موسوعة Augment Mods"><span class="icon">⚙️</span><span class="name">Augment Mods</span></button>
+      <button class="guide" data-file="filse/warframe_encyclopedia.html" data-title="موسوعة الوارفريمات"><span class="icon">⚔️</span><span class="name">موسوعة الوارفريمات</span></button>
+      <button class="guide" data-file="filse/star_chart.html" data-title="دليل فتح الكواكب – Star Chart"><span class="icon">🌌</span><span class="name">فتح الكواكب (Star Chart)</span></button>
+      <button class="guide" data-file="./filse/riven_min_max.html" data-title="موسوعة قيم Riven – Min/Max"><span class="icon">🎲</span><span class="name">موسوعة Riven</span></button>
+      <button class="guide" data-file="filse/weapon_farming.html" data-title="دليل أسلحة التفريم"><span class="icon">🔫</span><span class="name">أسلحة التفريم</span></button>
+      <button class="guide" data-file="filse/warframe_planet_bosses_e3sar07.html" data-title="موسوعة زعماء الكواكب والعوالم المفتوحة"><span class="icon">☠️</span><span class="name">زعماء الكواكب والعوالم المفتوحة</span></button>
+      <button class="guide" data-file="filse/arbitration.html" data-title="دليل Arbitration وGalvanized Mods"><span class="icon">🧩</span><span class="name">Arbitration وGalvanized</span></button>
+      <button class="guide" data-file="filse/kitgun_fortuna.html" data-title="دليل Kitgun في Fortuna"><span class="icon">🔧</span><span class="name">Kitgun – Fortuna</span></button>
+      <button class="guide" data-file="filse/kitgun_deimos.html" data-title="دليل Kitgun في Deimos"><span class="icon">🧬</span><span class="name">Kitgun – Deimos</span></button>
+      <button class="guide" data-file="filse/zaw_cetus.html" data-title="دليل Zaw في Cetus"><span class="icon">⚔️</span><span class="name">Zaw – Cetus</span></button>
+      <button class="guide" data-file="filse/amp_cetus_fortuna.html" data-title="دليل Amp في Cetus وFortuna"><span class="icon">🔷</span><span class="name">Amp – Cetus وFortuna</span></button>
+      <button class="guide" data-file="filse/main_quests.html" data-title="دليل الكويستات الأساسية"><span class="icon">📜</span><span class="name">الكويستات الأساسية</span></button>
+      <button class="guide" data-file="filse/companions_imprints.html" data-title="دليل المرافقين وImprints"><span class="icon">🐾</span><span class="name">المرافقون وImprints</span></button>
       <button class="guide" data-file="filse/arcan.html" data-title="موسوعة الأركينات"><span class="icon">📚</span><span class="name">موسوعة الأركينات</span></button>
       <button class="guide" data-file="filse/focus.html" data-title="فوكس"><span class="icon">✦</span><span class="name">فوكس</span></button>
       <button class="guide" data-file="filse/helminth.html" data-title="مهارات الهلمنث"><span class="icon">🧬</span><span class="name">مهارات الهلمنث</span></button>
@@ -195,10 +231,20 @@
       button.addEventListener('click', () => {
         buttons.forEach(item => item.classList.remove('active'));
         button.classList.add('active');
-        frame.src = button.dataset.file;
         frame.hidden = false;
         welcome.hidden = true;
         title.textContent = button.dataset.title;
+        if (button.dataset.comingSoon === 'true') {
+          frame.removeAttribute('src');
+          frame.srcdoc = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><style>
+            *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at center,#211a0e,#0b0b0b 68%);color:#f5f1e8;font-family:Tahoma,Arial,sans-serif;text-align:center}
+            main{max-width:680px;padding:42px 28px;border:1px solid rgba(215,173,85,.35);border-radius:20px;background:rgba(18,18,18,.88);box-shadow:0 18px 50px #0008}
+            h1{margin:0 0 14px;color:#f4d88e;font-size:clamp(24px,4vw,36px)}p{margin:0;color:#c9c0b1;line-height:2;font-size:16px}.badge{display:inline-block;margin-top:24px;padding:8px 18px;border:1px solid #d7ad55;border-radius:999px;color:#f4d88e}
+          </style></head><body><main><h1>${button.dataset.title}</h1><p>هذا الدليل مُدرج في مكتبة إعصار، وسيتم إعداد محتواه وربطه هنا لاحقًا.</p><span class="badge">قريبًا على e3sar07</span></main></body></html>`;
+        } else {
+          frame.removeAttribute('srcdoc');
+          frame.src = button.dataset.file;
+        }
         document.body.classList.add('reader-mode');
       });
     });
@@ -207,6 +253,7 @@
       document.body.classList.remove('reader-mode');
       buttons.forEach(item => item.classList.remove('active'));
       frame.removeAttribute('src');
+      frame.removeAttribute('srcdoc');
       frame.hidden = true;
       welcome.hidden = false;
       title.textContent = 'مساحة عرض الأدلة';
@@ -224,5 +271,6 @@
       }
     });
   </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d218e6552f884a3c8844a413f642e78c"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
