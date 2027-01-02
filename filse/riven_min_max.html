@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر إعصار | موسوعة قيم Riven</title>
+<style>
+:root{--bg:#090a0f;--panel:#141621;--panel2:#1b1e2b;--gold:#e5bd63;--purple:#a78bfa;--text:#f2f0e9;--muted:#a9a7b2;--line:#303242;--green:#83d6a5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#242039 0,transparent 32%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{padding:34px 5vw 24px;border-bottom:1px solid var(--line);background:#0b0c13dd}
+.brand{color:var(--gold);letter-spacing:2px;font-size:13px;font-weight:bold}.title{font-size:clamp(27px,5vw,44px);margin:8px 0 0}.subtitle{color:var(--muted);max-width:850px}
+.wrap{max-width:1180px;margin:auto;padding:24px 18px 60px}
+.notice{background:#211d15;border:1px solid #6c5429;border-right:4px solid var(--gold);padding:16px 18px;border-radius:12px;margin:18px 0 24px}
+.notice strong{color:var(--gold)}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px}.stat b{display:block;color:var(--gold);font-size:23px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}button,.tab{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 14px;border-radius:9px;font:inherit}
+button.active,.tab.active{background:#3a2e1c;border-color:var(--gold);color:#ffe0a0}
+section{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px;margin:16px 0}
+h2{margin-top:0;color:var(--gold);font-size:22px}h3{color:var(--purple);margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:14px}th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:right}th{background:var(--panel2);color:var(--gold)}
+td.pending{color:#e6c987}td small{color:var(--muted)}.pill{display:inline-block;padding:2px 9px;border-radius:20px;background:#29243a;color:#d8c8ff;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:13px}
+.card b{color:var(--gold)}.muted{color:var(--muted)}a{color:#d7bdff}footer{color:var(--muted);text-align:center;padding:30px 10px;font-size:13px}
+.hidden{display:none}.source{overflow-wrap:anywhere}
+@media(max-width:650px){th,td{padding:8px 6px;font-size:12px}.wrap{padding:15px 11px}}
+</style>
+</head>
+<body>
+<header><div class="brand">E3SAR07 • RIVEN REFERENCE</div><h1 class="title">موسوعة قيم تعديلات Riven</h1><p class="subtitle">مرجع رقمي منظم لفئات الأسلحة وخصائص Riven. لا تُعرض قيمة دنيا أو عليا إلا عندما تكون منشورة أو موثقة رسميًا؛ الخانات غير المثبتة موضحة بوضوح بدل تخمينها.</p></header>
+<div class="wrap">
+<div class="notice"><strong>تنبيه توثيقي مهم:</strong> حتى تاريخ إعداد هذه النسخة، لم أعثر في منشورات Digital Extremes الرسمية المتاحة على جدول شامل يحدد الحد الأدنى والحد الأعلى لكل خاصية Riven. لذلك لن أضع أرقامًا تقديرية أو أنقل أرقام مواقع غير رسمية. هذه النسخة هي قاعدة الموسوعة الموثقة، وتُستكمل الأرقام عند توفر دليل رسمي أو بيانات موثقة من واجهة اللعبة.</div>
+<div class="stats">
+ <div class="stat"><b>1.2</b><span>المعامل الموحد الحالي المكافئ للـDisposition القديم</span></div>
+ <div class="stat"><b>8</b><span>مجموعات الفئات/النطاقات الواردة في تصنيف Riven Splicing الرسمي</span></div>
+ <div class="stat"><b>0</b><span>قيم Min/Max مخمّنة أو منقولة من مواقع غير رسمية</span></div>
+</div>
+<nav id="tabs">
+<button class="active" data-target="overview">نظرة عامة</button>
+<button data-target="ranged">الأسلحة بعيدة المدى</button>
+<button data-target="melee">أسلحة الاشتباك</button>
+<button data-target="all">خصائص جميع Rivens</button>
+<button data-target="sources">المصادر الرسمية</button>
+</nav>
+<section id="overview" class="pane">
+<h2>حالة البيانات الرسمية</h2>
+<p>أعلنت Digital Extremes إزالة نظام Riven Disposition، وأصبحت جميع تعديلات Riven تستخدم النطاق نفسه للقيم الممكنة، بما يعادل Disposition بقيمة 1.2 في النظام السابق. هذا الرقم <b>معامل موحد</b> وليس نسبة خاصية مثل Critical Chance أو Multishot.</p>
+<table><thead><tr><th>المعلومة</th><th>الحالة</th><th>التوثيق</th></tr></thead><tbody>
+<tr><td>إلغاء اختلاف Disposition بين الأسلحة</td><td><span class="pill">مؤكد رسميًا</span></td><td>Hotfix 44.1.3</td></tr>
+<tr><td>المعامل الموحد المكافئ</td><td><span class="pill">1.2</span></td><td>Hotfix 44.1.3 وDev Workshop</td></tr>
+<tr><td>جدول Min/Max لكل خاصية ولكل فئة</td><td class="pending">غير منشور في المصادر الرسمية التي أمكن التحقق منها</td><td>لا توجد أرقام معتمدة لإدخالها الآن</td></tr>
+</tbody></table>
+</section>
+<section id="ranged" class="pane hidden">
+<h2>الأسلحة بعيدة المدى</h2>
+<p class="muted">هذه هي مجموعات الأسلحة التي أدرجتها Digital Extremes ضمن نطاقات Riven Splicing بعيدة المدى.</p>
+<div class="grid">
+<div class="card"><b>Rifle</b><p>الحد الأدنى: <span class="pending">غير منشور رسميًا</span><br>الحد الأعلى: <span class="pending">غير منشور رسميًا</span></p></div>
+<div class="card"><b>Shotgun</b><p>الحد الأدنى: <span class="pending">غير منشور رسميًا</span><br>الحد الأعلى: <span class="pending">غير منشور رسميًا</span></p></div>
+<div class="card"><b>Pistol</b><p>الحد الأدنى: <span class="pending">غير منشور رسميًا</span><br>الحد الأعلى: <span class="pending">غير منشور رسميًا</span></p></div>
+<div class="card"><b>Kitgun</b><p>الحد الأدنى: <span class="pending">غير منشور رسميًا</span><br>الحد الأعلى: <span class="pending">غير منشور رسميًا</span></p></div>
+<div class="card"><b>Archgun</b><p>الحد الأدنى: <span class="pending">غير منشور رسميًا</span><br>الحد الأعلى: <span class="pending">غير منشور رسميًا</span></p></div>
+<div class="card"><b>Select Companion Rivens</b><p>أسلحة مرافقين مختارة؛ لا تُعامل كفئة عامة مستقلة في المصدر.<br><span class="pending">النطاق غير منشور رسميًا</span></p></div>
+</div>
+</section>
+<section id="melee" class="pane hidden">
+<h2>أسلحة الاشتباك</h2>
+<div class="grid">
+<div class="card"><b>Melee</b><p>الحد الأدنى: <span class="pending">غير منشور رسميًا</span><br>الحد الأعلى: <span class="pending">غير منشور رسميًا</span></p></div>
+<div class="card"><b>Zaw</b><p>الحد الأدنى: <span class="pending">غير منشور رسميًا</span><br>الحد الأعلى: <span class="pending">غير منشور رسميًا</span></p></div>
+<div class="card"><b>Select Companion Rivens</b><p>أسلحة مرافقين مختارة ضمن نطاق الاشتباك أيضًا.<br><span class="pending">النطاق غير منشور رسميًا</span></p></div>
+</div>
+</section>
+<section id="all" class="pane hidden">
+<h2>خصائص Riven التي تحتاج إلى توثيق Min/Max</h2>
+<p class="muted">قائمة تنظيمية للخصائص التي ينبغي جمع نطاقاتها. وجود الخاصية في القائمة لا يعني أن الحدين الرقميين منشوران في مصدر رسمي.</p>
+<table><thead><tr><th>الخاصية (English)</th><th>أقل قيمة</th><th>أعلى قيمة</th><th>حالة التوثيق</th></tr></thead><tbody>
+<tr><td>Damage</td><td class="pending">—</td><td class="pending">—</td><td>بانتظار توثيق رسمي</td></tr>
+<tr><td>Multishot</td><td class="pending">—</td><td class="pending">—</td><td>بانتظار توثيق رسمي</td></tr>
+<tr><td>Critical Chance</td><td class="pending">—</td><td class="pending">—</td><td>بانتظار توثيق رسمي</td></tr>
+<tr><td>Critical Damage</td><td class="pending">—</td><td class="pending">—</td><td>بانتظار توثيق رسمي</td></tr>
+<tr><td>Status Chance</td><td class="pending">—</td><td class="pending">—</td><td>بانتظار توثيق رسمي</td></tr>
+<tr><td>Status Duration</td><td class="pending">—</td><td class="pending">—</td><td>بانتظار توثيق رسمي</td></tr>
+<tr><td>Fire Rate / Attack Speed</td><td class="pending">—</td><td class="pending">—</td><td>بانتظار توثيق رسمي</td></tr>
+<tr><td>Weapon Range</td><td class="pending">—</td><td class="pending">—</td><td>بانتظار توثيق رسمي</td></tr>
+<tr><td>Reload Speed</td><td class="pending">—</td><td class="pending">—</td><td>بانتظار توثيق رسمي</td></tr>
+<tr><td>Magazine Capacity</td><td class="pending">—</td><td class="pending">—</td><td>بانتظار توثيق رسمي</td></tr>
+<tr><td>Ammo Maximum</td><td class="pending">—</td><td class="pending">—</td><td>بانتظار توثيق رسمي</td></tr>
+<tr><td>Zoom</td><td class="pending">—</td><td class="pending">—</td><td>بانتظار توثيق رسمي</td></tr>
+<tr><td>Recoil</td><td class="pending">—</td><td class="pending">—</td><td>بانتظار توثيق رسمي</td></tr>
+<tr><td>Elemental Damage (Heat/Cold/Toxin/Electricity)</td><td class="pending">—</td><td class="pending">—</td><td>بانتظار توثيق رسمي</td></tr>
+<tr><td>Faction Damage</td><td class="pending">—</td><td class="pending">—</td><td>بانتظار توثيق رسمي</td></tr>
+</tbody></table>
+</section>
+<section id="sources" class="pane hidden">
+<h2>المصادر الرسمية المعتمدة</h2>
+<div class="card source"><b>1. Hotfix 44.1.3 — Riven Mod Changes</b><p>ينص على إزالة Riven Dispositions وأن جميع Rivens تستخدم معاملًا موحدًا يعادل 1.2 من النظام السابق.</p><a href="https://www.warframe.com/en/patch-notes/pc/44-1-3" target="_blank" rel="noopener">فتح ملاحظات التحديث الرسمية</a></div>
+<div class="card source"><b>2. Dev Workshop — Ammo Efficiency Changes & Riven Disposition Retirement</b><p>شرح رسمي لتقاعد نظام Disposition وتوحيد نطاقات قيم Rivens.</p><a href="https://forums.warframe.com/topic/1529475-dev-workshop-ammo-efficiency-changes-riven-disposition-retirement/" target="_blank" rel="noopener">فتح ورشة المطورين الرسمية</a></div>
+<div class="card source"><b>3. Update 44.1.0 — Riven Splicing</b><p>يحدد مجموعات الأسلحة بعيدة المدى والاشتباك، ويعرض خصائص الدمج الجديدة.</p><a href="https://forums.warframe.com/topic/1527298-update-4410-iceblade-of-narin-the-icebind/" target="_blank" rel="noopener">فتح ملاحظات التحديث الرسمية</a></div>
+<p class="muted">لم تُستخدم مواقع مجتمعية أو جداول غير رسمية لإدخال أرقام Min/Max في هذه الموسوعة.</p>
+</section>
+<footer>مكتبة إعصار • e3sar07 — مرجع Riven موثق، بلا تخمينات أو تقييمات</footer>
+</div>
+<script>
+document.querySelectorAll('#tabs button').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.remove('active'));
+ document.querySelectorAll('.pane').forEach(p=>p.classList.add('hidden'));
+ btn.classList.add('active');document.getElementById(btn.dataset.target).classList.remove('hidden');
+}));
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d218e6552f884a3c8844a413f642e78c"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

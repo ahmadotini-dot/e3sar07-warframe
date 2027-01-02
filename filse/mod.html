@@ -90,4 +90,5 @@ function render(){let q=document.getElementById('search').value.toLowerCase().tr
 function openDetail(m){returnScrollY=window.scrollY;current=m;document.getElementById('catalog').style.display='none';let d=document.getElementById('details');d.classList.add('show');document.getElementById('dicon').textContent=initials(m[0]);document.getElementById('dname').textContent=m[0];document.getElementById('darabic').textContent=m[1];document.getElementById('dtype').textContent=m[2];['deffect','dtrigger','ddrop','dnotes','dslot'].forEach((id,i)=>document.getElementById(id).textContent=m[i+4]);d.scrollIntoView({behavior:'auto',block:'start'})}
 function goHome(){document.getElementById('details').classList.remove('show');document.getElementById('catalog').style.display='block';requestAnimationFrame(()=>window.scrollTo({top:returnScrollY,behavior:'auto'}))}
 document.getElementById('search').addEventListener('input',render);document.getElementById('sort').addEventListener('change',render);render();
-</script></body></html>
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d218e6552f884a3c8844a413f642e78c"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

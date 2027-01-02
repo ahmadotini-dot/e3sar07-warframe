@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><title>أسلحة التفريم | e3sar07</title>
+<style>
+:root{--gold:#d7ad55;--light:#f4d88e;--bg:#090909;--panel:#141414;--line:rgba(215,173,85,.28);--muted:#b8afa0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,rgba(160,115,35,.2),transparent 55%),linear-gradient(145deg,#050505,#111 55%,#080808);color:#f5f1e8;font-family:Tahoma,Arial,sans-serif}
+.wrap{width:min(1050px,94%);margin:auto;padding:30px 0}.hero{text-align:center;padding:28px 18px 24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,#201a10,#101010);box-shadow:0 16px 45px #0008}.brand{display:inline-grid;place-items:center;width:54px;height:54px;border:1px solid var(--gold);border-radius:15px;color:var(--light);font-weight:900;direction:ltr;background:#17120a}.hero h1{color:var(--light);font-size:clamp(25px,4vw,38px);margin:13px 0 8px}.hero p{color:#c9c0b1;margin:0;line-height:1.8}.count{display:inline-block;margin-top:14px;border:1px solid var(--line);border-radius:99px;padding:7px 15px;color:var(--light);font-size:13px}
+.search{margin:22px 0 14px}.search input{width:100%;padding:15px 17px;border:1px solid var(--line);border-radius:12px;background:#111;color:#fff;font:inherit;outline:none}.search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d7ad5518}.hint{color:var(--muted);font-size:13px;margin:0 3px 14px}.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.weapon{border:1px solid var(--line);border-radius:12px;min-height:58px;padding:12px 14px;text-align:right;background:linear-gradient(145deg,#191713,#101010);color:#eee6d7;font:inherit;font-weight:bold;cursor:pointer;transition:.18s}.weapon:hover{border-color:var(--gold);background:linear-gradient(145deg,#2a2112,#111);transform:translateY(-2px)}.weapon:focus-visible{outline:2px solid var(--light);outline-offset:2px}.empty{display:none;text-align:center;color:var(--muted);padding:35px;border:1px dashed var(--line);border-radius:12px}.foot{margin-top:22px;text-align:center;color:#8f887d;font-size:12px;line-height:1.9}
+.overlay{position:fixed;inset:0;z-index:10;background:#000b;display:none;place-items:center;padding:18px}.overlay.show{display:grid}.dialog{width:min(520px,100%);border:1px solid var(--gold);border-radius:18px;background:linear-gradient(145deg,#211a0e,#101010);padding:24px;box-shadow:0 20px 70px #000c;position:relative}.dialog h2{margin:0 0 15px;color:var(--light);font-size:24px}.dialog p{margin:0;color:#eee6d7;line-height:2;font-size:16px}.close{margin-top:22px;padding:10px 22px;border:1px solid var(--gold);border-radius:9px;background:linear-gradient(110deg,#b98b36,#f5dc98,#c49a4b);color:#17120a;font:inherit;font-weight:bold;cursor:pointer}.tag{display:inline-block;margin-bottom:13px;color:var(--light);font-size:12px;border:1px solid var(--line);border-radius:99px;padding:5px 10px}
+@media(max-width:720px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:16px 0}}@media(max-width:430px){.list{grid-template-columns:1fr}.weapon{min-height:52px}}
+</style></head>
+<body><main class="wrap">
+<header class="hero"><div class="brand">E7</div><h1>موسوعة أسلحة التفريم</h1><p>اضغط على اسم السلاح لمعرفة مكان الحصول عليه أو المهمة أو العدو المسؤول عنه.</p><span class="count" id="count">— سلاح مدرج</span></header>
+<div class="search"><input id="search" type="search" placeholder="ابحث عن اسم السلاح…" autocomplete="off" aria-label="البحث عن سلاح"></div>
+<p class="hint">القائمة تعرض الأسلحة التي يمكن الحصول عليها باللعب والتفريم، ولا تشمل الأسلحة التي يقتصر الحصول عليها على الشراء المباشر.</p>
+<section class="list" id="list" aria-label="قائمة الأسلحة"></section><div class="empty" id="empty">لا توجد نتيجة مطابقة لبحثك.</div>
+<footer class="foot">مكتبة أدلة إعصار — e3sar07<br>القائمة قيد الاستكمال والمراجعة؛ تُسجَّل الأسلحة مرة واحدة مع طريقة الحصول عليها، وتُستبعد جميع نسخ Prime.</footer>
+</main>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="weaponName"><div class="dialog"><span class="tag">طريقة الحصول على السلاح</span><h2 id="weaponName"></h2><p id="weaponInfo"></p><button class="close" id="close" type="button">إغلاق</button></div></div>
+<script>
+const weapons=[
+['Vinquibus','احصل على المخطط الرئيسي ومخططات الأجزاء من متجر Roathe’s Surplus في La Cathédrale. يُحتسب Vinquibus سلاحًا واحدًا رغم استخدامه في خانتي السلاح الأساسي والاشتباك.'],
+['Thalys','اهزم The Fragmented في نهاية Isleweaver Spiral واجمع Scuttler Husks، ثم استبدلها بمخطط Thalys لدى Acrithis في Dormizone.'],
+['Spinnerex','احصل على مخطط Spinnerex وأجزائه من إسقاطات The Fragmented في Isleweaver، أو استبدل Scuttler Husks لدى Acrithis في Dormizone.'],
+['Scyotid','احصل على مخطط Scyotid وأجزائه من إسقاطات The Fragmented في Isleweaver، أو استبدل Scuttler Husks لدى Acrithis في Dormizone.'],
+['Enkaus','تحصل على المخطط الرئيسي ومخططات الأجزاء من مكافآت مهمات Follie’s Hunt، أو تشتريها من Aspirant Zorba في الـRelays مقابل Atramentum الذي تجمعه من المهمات.'],
+['Riot-848','تحصل على المخطط الرئيسي ومخططات الأجزاء من مكافآت مهمة Stage Defense في Höllvania، أو تستبدل Beating Heartstrings بها لدى Flare في حانة Höllvania Central Mall.'],
+['EFV-5 Jupiter','اشترِ المخطط الرئيسي ومخططات الأجزاء من Minerva في Höllvania Central Mall باستخدام Standing الخاص بـThe Hex، بعد الوصول إلى الرتبة الخامسة Pizza Party.'],
+['EFV-8 Mars','اشترِ المخطط الرئيسي ومخططات الأجزاء من Minerva في Höllvania Central Mall باستخدام Standing الخاص بـThe Hex، بعد الوصول إلى الرتبة الخامسة Pizza Party.'],
+['Purgator 1','اشترِ المخطط الرئيسي ومخططات الأجزاء من Minerva في Höllvania Central Mall باستخدام Standing الخاص بـThe Hex، بعد الوصول إلى الرتبة الخامسة Pizza Party.'],
+['Dual Viciss','اشترِ المخطط الرئيسي ومخططات الأجزاء من Minerva في Höllvania Central Mall باستخدام Standing الخاص بـThe Hex، بعد الوصول إلى الرتبة الخامسة Pizza Party.'],
+['Aksondol','تحصل على مخطط السلاح ومخططات أجزائه من Cephalon Melica في Classroom Supplies داخل Zariman، مقابل Entropic Kuva الذي تجمعه من Entropic Eximus.'],
+['Nunchasa','تحصل على مخطط السلاح ومخططات أجزائه من Cephalon Melica في Classroom Supplies داخل Zariman، مقابل Entropic Kuva الذي تجمعه من Entropic Eximus.'],
+['Vondar','تحصل على المخطط الرئيسي ومخططات الأجزاء من مكافآت مهمات Fornax في تحديث Tau، كما يمكن شراؤها بالـStanding من Vyathan في Manifold 90-BF.'],
+['Rain & Shine','تحصل على المخطط الرئيسي ومخططات الأجزاء من مكافآت مهمات Fornax في تحديث Tau، كما يمكن شراؤها بالـStanding من Vyathan في Manifold 90-BF.'],
+['Dabormu','تحصل على المخطط الرئيسي ومخططات الأجزاء من مكافآت مهمات Fornax في تحديث Tau، ويمكن الحصول عليها من متجر Vyathan في Manifold 90-BF مقابل Standing.'],
+['Kuva Bramma','تحصل عليه من Kuva Lich الذي يظهر وهو يحمل هذا السلاح؛ اهزم الـLich باستخدام ترتيب Requiem الصحيح.'],
+['Kuva Nukor','تحصل عليه من Kuva Lich الذي يظهر وهو يحمل هذا السلاح؛ اهزم الـLich باستخدام ترتيب Requiem الصحيح.'],
+['Kuva Zarr','تحصل عليه من Kuva Lich الذي يظهر وهو يحمل هذا السلاح؛ اهزم الـLich باستخدام ترتيب Requiem الصحيح.'],
+['Kuva Hek','تحصل عليه من Kuva Lich الذي يظهر وهو يحمل هذا السلاح؛ اهزم الـLich باستخدام ترتيب Requiem الصحيح.'],
+['Tenet Arca Plasmor','اشترِ السلاح من Ergo Glast في Perrin Sequence مقابل Corrupted Holokeys؛ يتغير توفره ضمن تدوير عروضه. لا تحصل عليه من Sister of Parvos.'],
+['Tenet Cycron','تحصل عليه من Sister of Parvos التي تحمل هذا السلاح بعد هزيمتها باستخدام Parazon وترتيب Requiem الصحيح.'],
+['Tenet Envoy','تحصل عليه من Sister of Parvos التي تحمل هذا السلاح بعد هزيمتها باستخدام Parazon وترتيب Requiem الصحيح.'],
+['Tenet Flux Rifle','تحصل عليه من Sister of Parvos التي تحمل هذا السلاح بعد هزيمتها باستخدام Parazon وترتيب Requiem الصحيح.'],
+['Dread','يسقط من Stalker عند ظهوره ومواجهته في المهمات.'],
+['Despair','يسقط من Stalker عند ظهوره ومواجهته في المهمات.'],
+['Hate','يسقط من Stalker عند ظهوره ومواجهته في المهمات.'],
+['War','تحصل على مخططه من Shadow Stalker عند ظهوره ومواجهته؛ الإسقاط نادر.'],
+['Acceltra','تحصل على مخططه من Demolisher Infested في مهمة Disruption على عقدة Ur في Uranus.'],
+['Akarius','تحصل على مخططه من Demolisher Infested في مهمة Disruption على عقدة Ur في Uranus.'],
+['Stahlta','تحصل على مخططه وأجزائه من مكافآت Granum Void داخل Corpus Ship tileset.'],
+['Stropha','تحصل على مخططه وأجزائه من مكافآت Granum Void داخل Corpus Ship tileset.'],
+['Velox','اشترِ مخططه من Father في Necralisk على Deimos مقابل Standing وموارد Entrati، ثم اجمع مواده وصنّعه في الـFoundry.'],
+['Nataruk','تحصل عليه كمكافأة عند إكمال مهمة The New War.'],
+['Xoris','تحصل عليه من خلال إكمال مهمة The Deadlock Protocol.'],
+['Paracesis','تحصل على مخططه من مهمة Chimera Prologue، ثم تصنعه في الـFoundry.'],
+['Shedu','تحصل على أجزائه من Sentient Symbilysts في Veil Proxima أثناء ظهور Sentient Anomaly.'],
+['Ambassador','تحصل على مخططه وأجزائه من مكافآت Rotation C في مهمات Corpus Railjack Survival.'],
+['Braton Vandal','تحصل على أجزائه من مكافآت Elite Sanctuary Onslaught.'],
+['Lato Vandal','تحصل على أجزائه من مكافآت Elite Sanctuary Onslaught.'],
+['Coda Bassocyst','اهزم Technocyte Coda واجمع Live Heartcells، ثم اشترِ السلاح من Eleanor في Höllvania Central Mall عندما يظهر في دفعتها.'],
+['Coda Bubonico','اهزم Technocyte Coda واجمع Live Heartcells، ثم اشترِ السلاح من Eleanor في Höllvania Central Mall عندما يظهر في دفعتها.'],
+['Coda Catabolyst','اهزم Technocyte Coda واجمع Live Heartcells، ثم اشترِ السلاح من Eleanor في Höllvania Central Mall عندما يظهر في دفعتها.'],
+['Coda Caustacyst','اهزم Technocyte Coda واجمع Live Heartcells، ثم اشترِ السلاح من Eleanor في Höllvania Central Mall عندما يظهر في دفعتها.'],
+['Coda Hema','اهزم Technocyte Coda واجمع Live Heartcells، ثم اشترِ السلاح من Eleanor في Höllvania Central Mall عندما يظهر في دفعتها.'],
+['Coda Hirudo','اهزم Technocyte Coda واجمع Live Heartcells، ثم اشترِ السلاح من Eleanor في Höllvania Central Mall عندما يظهر في دفعتها.'],
+['Coda Mire','اهزم Technocyte Coda واجمع Live Heartcells، ثم اشترِ السلاح من Eleanor في Höllvania Central Mall عندما يظهر في دفعتها.'],
+['Coda Motovore','اهزم Technocyte Coda واجمع Live Heartcells، ثم اشترِ السلاح من Eleanor في Höllvania Central Mall عندما يظهر في دفعتها.'],
+['Coda Pathocyst','اهزم Technocyte Coda واجمع Live Heartcells، ثم اشترِ السلاح من Eleanor في Höllvania Central Mall عندما يظهر في دفعتها.'],
+['Coda Pox','اهزم Technocyte Coda واجمع Live Heartcells، ثم اشترِ السلاح من Eleanor في Höllvania Central Mall عندما يظهر في دفعتها.'],
+['Coda Sporothrix','اهزم Technocyte Coda واجمع Live Heartcells، ثم اشترِ السلاح من Eleanor في Höllvania Central Mall عندما يظهر في دفعتها.'],
+['Coda Synapse','اهزم Technocyte Coda واجمع Live Heartcells، ثم اشترِ السلاح من Eleanor في Höllvania Central Mall عندما يظهر في دفعتها.'],
+['Coda Tysis','اهزم Technocyte Coda واجمع Live Heartcells، ثم اشترِ السلاح من Eleanor في Höllvania Central Mall عندما يظهر في دفعتها.'],
+['Dual Coda Torxica','اهزم Technocyte Coda واجمع Live Heartcells، ثم اشترِ السلاح من Eleanor في Höllvania Central Mall عندما يظهر في دفعتها.'],
+['Aeolak','تحصل على مخططه من مكافآت Zariman Bounties؛ راجع جدول المكافآت الرسمي لتحديد مكافأة الجزء المطلوب قبل اختيار المهمة.'],
+['Alternox','تحصل على مخططه من مكافآت Zariman Bounties بعد إكمال Angels of the Zariman.'],
+['Hespar','تحصل على المخطط الرئيسي من مكافآت Rotation C في Void Armageddon على Zariman، والأجزاء من Void Armageddon في Rotation C.'],
+['Felarx','اشترِ مخططه وأجزاءه من Cavalero في Chrysalith مقابل Voidplumes وStanding بعد إكمال Angels of the Zariman.'],
+['Phenmor','اشترِ مخططه وأجزاءه من Cavalero في Chrysalith مقابل Voidplumes وStanding بعد إكمال Angels of the Zariman.'],
+['Laetum','اشترِ مخططه وأجزاءه من Cavalero في Chrysalith مقابل Voidplumes وStanding بعد إكمال Angels of the Zariman.'],
+['Praedos','اشترِ مخططه وأجزاءه من Cavalero في Chrysalith مقابل Voidplumes وStanding بعد إكمال Angels of the Zariman.'],
+['Vastilok','تحصل عليه من مكافآت عملية Scarlet Spear عند عودتها؛ تحقق من توفر الحدث أو مصدره الحالي قبل التخطيط للتفريم.'],
+['Cinta','تحصل على مخططه وأجزائه من ألغاز Duviri التي تتطلب إطلاق سهام Dax على الأهداف المخفية.'],
+['Rauta','اشترِ مخططه من Acrithis في Duviri مقابل Pathos Clamp بعد فتح محتوى Kullervo.'],
+['Azothane','اشترِ مخططه من Acrithis في Duviri مقابل Pathos Clamp.'],
+['Syam','اشترِ مخططه من Acrithis في Duviri مقابل Pathos Clamp.'],
+['Edun','اشترِ مخططه من Acrithis في Duviri مقابل Pathos Clamp.'],
+['Sampotes','اشترِ مخططه من Acrithis في Duviri مقابل Pathos Clamp.'],
+['Dorrclave','احصل على مخططه من غرفة Dagath’s Hollow في الـDojo، ثم اجمع Vainthorn من مهمة Abyssal Zone Exterminate لصناعة أجزائه.'],
+['Corufell','اشترِ مخططه وأجزاءه من Otak في Necralisk مقابل موارد Deimos وStanding.'],
+['Steflos','اشترِ مخططه وأجزاءه من Otak في Necralisk مقابل موارد Deimos وStanding.'],
+['Perigale','اشترِ مخططه وأجزاءه من Archimedean Yonta في Chrysalith مقابل Voidplumes وStanding.'],
+['Sarofang','اشترِ مخططه وأجزاءه من Archimedean Yonta في Chrysalith مقابل Voidplumes وStanding.'],
+['Evensong','اشترِ مخططه وأجزاءه من Ordis في Drifter Camp بعد إكمال The New War، مقابل موارد خاصة بالمحتوى.'],
+['Cantare','اشترِ مخططه وأجزاءه من Ordis في Drifter Camp بعد إكمال The New War، مقابل موارد خاصة بالمحتوى.'],
+['Harmony','اشترِ مخططه وأجزاءه من Ordis في Drifter Camp بعد إكمال The New War، مقابل موارد خاصة بالمحتوى.'],
+['Higasa','اشترِ مخططه من Shrine في Koumei’s Shrine بعد فتحه، باستخدام Fate Pearls التي تجمعها من مهمة Saya’s Visions.'],
+['Amanata','اشترِ مخططه من Shrine في Koumei’s Shrine بعد فتحه، باستخدام Fate Pearls التي تجمعها من مهمة Saya’s Visions.'],
+['Afentis','اشترِ مخططه وأجزاءه من Chipper في Drifter Camp باستخدام Stock المكتسب من مهام Kahl’s Garrison.'],
+['Aegrit','اشترِ مخططه وأجزاءه من Chipper في Drifter Camp باستخدام Stock المكتسب من مهام Kahl’s Garrison.'],
+['Slaytra','اشترِ مخططه وأجزاءه من Chipper في Drifter Camp باستخدام Stock المكتسب من مهام Kahl’s Garrison.'],
+['Onos','تحصل على مخططه وأجزائه من Loid في Sanctum Anatomica مقابل موارد وStanding بعد فتح Whispers in the Walls.'],
+['Ruvox','تحصل على مخططه وأجزائه من Loid في Sanctum Anatomica مقابل موارد وStanding بعد فتح Whispers in the Walls.'],
+['Dante','تحصل على مخططه وأجزائه من Rotation C في مهمة Armatus على Deimos، أو من Loid مقابل موارد المهمة.'],
+['Mandonel','تحصل على مخططه وأجزائه من نشاط Deep Archimedea وعمليات Entrati Labs المرتبطة به.'],
+['Quellor','تحصل على مخططه وأجزائه من أعداء وموارد Grineer في مهمات Railjack، وفق جداول إسقاط Empyrean.'],
+['Pennant','تحصل على مخططه وأجزائه من أعداء وموارد Grineer في مهمات Railjack، وفق جداول إسقاط Empyrean.'],
+['Kuva Chakkhurr','تحصل عليه من Kuva Lich الذي يولّد وهو يحمل هذا السلاح؛ أكمل مواجهة الـLich بالـRequiem الصحيح.'],
+['Kuva Kohm','تحصل عليه من Kuva Lich الذي يولّد وهو يحمل هذا السلاح؛ أكمل مواجهة الـLich بالـRequiem الصحيح.'],
+['Kuva Ogris','تحصل عليه من Kuva Lich الذي يولّد وهو يحمل هذا السلاح؛ أكمل مواجهة الـLich بالـRequiem الصحيح.'],
+['Kuva Tonkor','تحصل عليه من Kuva Lich الذي يولّد وهو يحمل هذا السلاح؛ أكمل مواجهة الـLich بالـRequiem الصحيح.'],
+['Kuva Hind','تحصل عليه من Kuva Lich الذي يولّد وهو يحمل هذا السلاح؛ أكمل مواجهة الـLich بالـRequiem الصحيح.'],
+['Kuva Quartakk','تحصل عليه من Kuva Lich الذي يولّد وهو يحمل هذا السلاح؛ أكمل مواجهة الـLich بالـRequiem الصحيح.'],
+['Kuva Drakgoon','تحصل عليه من Kuva Lich الذي يولّد وهو يحمل هذا السلاح؛ أكمل مواجهة الـLich بالـRequiem الصحيح.'],
+['Kuva Karak','تحصل عليه من Kuva Lich الذي يولّد وهو يحمل هذا السلاح؛ أكمل مواجهة الـLich بالـRequiem الصحيح.'],
+['Kuva Seer','تحصل عليه من Kuva Lich الذي يولّد وهو يحمل هذا السلاح؛ أكمل مواجهة الـLich بالـRequiem الصحيح.'],
+['Kuva Twin Stubbas','تحصل عليه من Kuva Lich الذي يولّد وهو يحمل هذا السلاح؛ أكمل مواجهة الـLich بالـRequiem الصحيح.'],
+['Tenet Tetra','تحصل عليه من Ergo Glast في Perrin Sequence مقابل Holokeys، ويتغير توفره حسب تدوير المتجر.'],
+['Tenet Envoy','تحصل عليه من Ergo Glast في Perrin Sequence مقابل Holokeys، ويتغير توفره حسب تدوير المتجر.'],
+['Tenet Diplos','تحصل عليه من Ergo Glast في Perrin Sequence مقابل Holokeys، ويتغير توفره حسب تدوير المتجر.'],
+['Tenet Spirex','تحصل عليه من Ergo Glast في Perrin Sequence مقابل Holokeys، ويتغير توفره حسب تدوير المتجر.'],
+['Tenet Livia','تحصل عليه من Ergo Glast في Perrin Sequence مقابل Holokeys، ويتغير توفره حسب تدوير المتجر.'],
+['Tenet Grigori','تحصل عليه من Ergo Glast في Perrin Sequence مقابل Holokeys، ويتغير توفره حسب تدوير المتجر.'],
+['Tenet Agendus','تحصل عليه من Ergo Glast في Perrin Sequence مقابل Holokeys، ويتغير توفره حسب تدوير المتجر.'],
+['Tenet Ferrox','تحصل عليه من Ergo Glast في Perrin Sequence مقابل Holokeys، ويتغير توفره حسب تدوير المتجر.'],
+['Tenet Cycron','تحصل عليه من Sister of Parvos التي تحمل السلاح بعد إتمام مواجهة الـSister.'],
+['Tenet Detron','تحصل عليه من Sister of Parvos التي تحمل السلاح بعد إتمام مواجهة الـSister.'],
+['Tenet Tetra','تحصل عليه من Sister of Parvos التي تحمل السلاح بعد إتمام مواجهة الـSister.'],
+['Tenet Plinx','تحصل عليه من Sister of Parvos التي تحمل السلاح بعد إتمام مواجهة الـSister.'],
+['Tenet Flux Rifle','تحصل عليه من Sister of Parvos التي تحمل السلاح بعد إتمام مواجهة الـSister.'],
+['Tenet Glaxion','تحصل عليه من Sister of Parvos التي تحمل السلاح بعد إتمام مواجهة الـSister.'],
+['Tenet Exec','تحصل عليه من Ergo Glast في Perrin Sequence مقابل Holokeys، ويتغير توفره حسب تدوير المتجر.'],
+['Telos Akbolto','تحصل عليه من عروض Arbiters of Hexis في الـRelay مقابل Standing بعد بلوغ الرتبة المطلوبة.'],
+['Synoid Gammacor','تحصل عليه من عروض Cephalon Suda في الـRelay مقابل Standing بعد بلوغ الرتبة المطلوبة.'],
+['Secura Dual Cestra','تحصل عليه من عروض The Perrin Sequence في الـRelay مقابل Standing بعد بلوغ الرتبة المطلوبة.'],
+['Sancti Castanas','تحصل عليه من عروض New Loka في الـRelay مقابل Standing بعد بلوغ الرتبة المطلوبة.'],
+['Rakta Ballistica','تحصل عليه من عروض Red Veil في الـRelay مقابل Standing بعد بلوغ الرتبة المطلوبة.'],
+['Vaykor Marelok','تحصل عليه من عروض Steel Meridian في الـRelay مقابل Standing بعد بلوغ الرتبة المطلوبة.'],
+['Telos Boltace','تحصل عليه من عروض Arbiters of Hexis في الـRelay مقابل Standing بعد بلوغ الرتبة المطلوبة.'],
+['Synoid Heliocor','تحصل عليه من عروض Cephalon Suda في الـRelay مقابل Standing بعد بلوغ الرتبة المطلوبة.'],
+['Sancti Magistar','تحصل عليه من عروض New Loka في الـRelay مقابل Standing بعد بلوغ الرتبة المطلوبة.'],
+['Secura Lecta','تحصل عليه من عروض The Perrin Sequence في الـRelay مقابل Standing بعد بلوغ الرتبة المطلوبة.'],
+['Rakta Dark Dagger','تحصل عليه من عروض Red Veil في الـRelay مقابل Standing بعد بلوغ الرتبة المطلوبة.'],
+['Vaykor Sydon','تحصل عليه من عروض Steel Meridian في الـRelay مقابل Standing بعد بلوغ الرتبة المطلوبة.'],
+['Vaykor Hek','تحصل عليه من عروض Steel Meridian في الـRelay مقابل Standing بعد بلوغ الرتبة المطلوبة.'],
+['Telos Boltor','تحصل عليه من عروض Arbiters of Hexis في الـRelay مقابل Standing بعد بلوغ الرتبة المطلوبة.'],
+['Synoid Simulor','تحصل عليه من عروض Cephalon Suda في الـRelay مقابل Standing بعد بلوغ الرتبة المطلوبة.'],
+['Secura Penta','تحصل عليه من عروض The Perrin Sequence في الـRelay مقابل Standing بعد بلوغ الرتبة المطلوبة.'],
+['Sancti Tigris','تحصل عليه من عروض New Loka في الـRelay مقابل Standing بعد بلوغ الرتبة المطلوبة.'],
+['Rakta Cernos','تحصل عليه من عروض Red Veil في الـRelay مقابل Standing بعد بلوغ الرتبة المطلوبة.'],
+['Amprex','اشترِ مخططه من Energy Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Convectrix','اشترِ مخططه من Energy Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Dera','اشترِ مخططه من Energy Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Dual Cestra','اشترِ مخططه من Energy Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Lanka','اشترِ مخططه من Energy Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Opticor','اشترِ مخططه من Energy Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Supra','اشترِ مخططه من Energy Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Quanta','اشترِ مخططه من Energy Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Acrid','اشترِ مخططه من Bio Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Embolist','اشترِ مخططه من Bio Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Hema','اشترِ مخططه من Bio Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Mutalist Quanta','اشترِ مخططه من Bio Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Paracyst','اشترِ مخططه من Bio Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Phage','اشترِ مخططه من Bio Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Pox','اشترِ مخططه من Bio Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Scoliac','اشترِ مخططه من Bio Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Torid','اشترِ مخططه من Bio Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Ignis','اشترِ مخططه من Chem Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Ogris','اشترِ مخططه من Chem Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Jat Kittag','اشترِ مخططه من Chem Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Marelok','اشترِ مخططه من Chem Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Nukor','اشترِ مخططه من Chem Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Sydon','اشترِ مخططه من Chem Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Akstiletto','اشترِ مخططه من Tenno Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Attica','اشترِ مخططه من Tenno Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Daikyu','اشترِ مخططه من Tenno Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Nikana','اشترِ مخططه من Tenno Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Sybaris','اشترِ مخططه من Tenno Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Tonbo','اشترِ مخططه من Tenno Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Venka','اشترِ مخططه من Tenno Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Anku','اشترِ مخططه من Tenno Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Nami Skyla','اشترِ مخططه من Tenno Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Shaku','اشترِ مخططه من Tenno Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Dual Raza','اشترِ مخططه من Tenno Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Lacera','اشترِ مخططه من Tenno Lab في Clan Dojo بعد إكمال أبحاث العشيرة، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Miter','تحصل على المخطط وأجزاء السلاح من زعيمَي Captain Vor وLieutenant Lech Kril في مهمة Assassination على Exta، Ceres.'],
+['Korrudo','يسقط مخططه من Tusk Thumper Bull وTusk Thumper Doma في Plains of Eidolon، وكذلك نسخ Narmer Thumper في Plains of Eidolon بعد فتح محتوى Narmer.'],
+['Athodai','تحصل على المخطط والـBarrel والـReceiver من مكافآت Rotation B في مهمات Corpus Railjack Skirmish، مثل Orvin-Haarc وVesper Strait في Venus Proxima.'],
+['Gorgon','يسقط مخططه من Heavy Gunner وArid Heavy Gunner وFrontier Heavy Gunner، كما يسقط من بعض أنواع Warden وGarv.'],
+['Boar','يسقط مخططه من Drekar Trooper في مهام Grineer Sealab على Uranus.'],
+['Detron','تحصل على مخططه وأجزائه من Zanuka Hunter عند ظهوره وهزيمته.'],
+['Pathocyst','تحصل على مخططه وشفرتيه من Zealoid Prelate في مهمة Assassination داخل Orokin Derelict/Deimos.'],
+['Wolf Sledge','تحصل على مخططه وأجزائه من Wolf of Saturn Six؛ ظهوره مرتبط بمحتوى Nightwave الخاص بالـWolf، وقد تتوفر أجزاءه عبر عروض Baro Ki’Teer عند تدويرها.'],
+['Stubba','يسقط مخططه من Ghoul Rictus Alpha خلال Ghoul Purge على Plains of Eidolon.'],
+['Tonkkatt','تحصل على مخططه وأجزائه من Ghoul Rictus وGhoul Expired خلال Ghoul Purge على Plains of Eidolon.'],
+['Cronus','يسقط مخططه من Captain Vor في مهمة Assassination على Tolstoj، Mercury.'],
+['Broken War','تحصل على السلاح كاملًا كمكافأة من مهمة The Second Dream؛ ويمكن أن يسقط مخططه من Shadow Stalker وProtector Stalker.'],
+['Seer','تحصل على مخططه وأجزائه من Captain Vor في مهمة Assassination على Tolstoj، Mercury.'],
+['Skiajati','تحصل على السلاح عند إكمال مهمة The Sacrifice وصناعة Excalibur Umbra؛ يُمنح ضمن مكافآت المهمة.'],
+['Broken Scepter','تحصل على السلاح عند إكمال مهمة The War Within. بعد إكمالها يمكنك شراء مخطط إضافي من Cephalon Simaris مقابل Standing.'],
+['Orvius','تحصل على مخططه عند إكمال مهمة The War Within، ثم تجمع مواده وتصنعه في الـFoundry. ويمكن شراء مخطط إضافي من Cephalon Simaris بعد إكمال المهمة.'],
+['Tenet Quanta','تحصل عليه من Sister of Parvos التي تحمل Tenet Quanta؛ أنشئ الـSister بعد ظهور السلاح ضمن قائمة أسلحتها، ثم أنهِ مواجهتها بترتيب Requiem الصحيح.'],
+['Morgha','تحصل على المخطط الرئيسي ومخططات الأجزاء من Loid في Necraloid Syndicate على Deimos مقابل Necraloid Standing.'],
+['Cortege','تحصل على المخطط الرئيسي ومخططات الأجزاء من عروض Necraloid Syndicate لدى Loid على Deimos مقابل Necraloid Standing.'],
+['Ghoulsaw','تحصل على المخطط ومخططات الأجزاء من أبحاث Ventkids’ Bash Lab في Clan Dojo.'],
+['Veldt','اشترِ مخططه من أبحاث Tenno Lab في Clan Dojo بعد اكتمال البحث، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Kitgun (Secondary)','اصنعه من Rude Zuud في Fortuna: اختر Chamber وGrip وLoader. تُشترى مخططات الأجزاء مقابل Solaris United Standing، ثم تجمع الموارد وتصنعها.'],
+['Kitgun (Primary)','اصنعه لدى Rude Zuud في Fortuna باستخدام Chamber وGrip وLoader المخصصة للأسلحة الأساسية؛ تتوفر الأجزاء بمقابل Solaris United Standing، وتُصنع بعد جمع الموارد.'],
+['Zaw','اصنع سلاح Zaw لدى Hok في Cetus بتركيب Strike وGrip وLink. اشترِ مخططات الأجزاء مقابل Ostron Standing، ثم اجمع الموارد وصنّع الأجزاء قبل تركيب السلاح.'],
+['Artax','يأتي سلاح Artax مع Sentinel من نوع Taxon؛ احصل على مخطط Taxon من الـMarket مقابل Credits ثم اصنع المرافق في الـFoundry.'],
+['Burst Laser','يأتي سلاح Burst Laser مع Sentinel من نوع Shade؛ احصل على مخطط Shade من الـMarket مقابل Credits ثم اصنعه في الـFoundry.'],
+['Deth Machine Rifle','يأتي سلاح Deth Machine Rifle مع Sentinel من نوع Dethcube؛ احصل على مخطط Dethcube من الـMarket مقابل Credits ثم اصنعه في الـFoundry.'],
+['Laser Rifle','يأتي سلاح Laser Rifle مع Sentinel من نوع Wyrm؛ احصل على مخطط Wyrm من الـMarket مقابل Credits ثم اصنعه في الـFoundry.'],
+['Stinger','يأتي سلاح Stinger مع Sentinel من نوع Djinn؛ احصل على مخطط Djinn من Energy Lab في Clan Dojo بعد إكمال البحث.'],
+['Sweeper','يأتي سلاح Sweeper مع Sentinel من نوع Carrier؛ احصل على مخطط Carrier من الـMarket مقابل Credits ثم اصنعه في الـFoundry.'],
+['Multron','احصل على مخطط Sentinel Oxylus من The Business في Fortuna، ويأتي معه سلاح Multron عند تصنيع المرافق.'],
+['Vulklok','يأتي سلاح Vulklok مع Sentinel من نوع Diriga؛ احصل على مخطط Diriga من الـMarket مقابل Credits ثم اصنعه في الـFoundry.'],
+['Deconstructor','يأتي سلاح Deconstructor مع Sentinel من نوع Helios؛ احصل على مخطط Helios من Cephalon Simaris مقابل Standing ثم اصنعه في الـFoundry.'],
+['Cryotra','اشترِ مخطط Cryotra من Legs في Fortuna مقابل Solaris United Standing، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Tazicor','اشترِ مخطط Tazicor من Legs في Fortuna مقابل Solaris United Standing، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Vulcax','اشترِ مخطط Vulcax من Legs في Fortuna مقابل Solaris United Standing، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Helstrum','اشترِ مخطط Helstrum من Legs في Fortuna مقابل Solaris United Standing، ثم اجمع الموارد وصنّعه في الـFoundry.'],
+['Verglas','احصل على Sentinel Nautilus من مكافآت Railjack، ويأتي معه سلاح Verglas عند تصنيع المرافق.'],
+['Akaten','سلاح Hound مرتبط برأس Hec؛ اصنع Hound لدى Legs في Fortuna باستخدام مخطط Hec Model، أو احصل على Hound بعد هزيمة Sister of Parvos.'],
+['Batoten','سلاح Hound مرتبط برأس Dorma؛ اصنع Hound لدى Legs في Fortuna باستخدام مخطط Dorma Model، أو احصل على Hound بعد هزيمة Sister of Parvos.'],
+['Lacerten','سلاح Hound مرتبط برأس Bhaira؛ اصنع Hound لدى Legs في Fortuna باستخدام مخطط Bhaira Model، أو احصل على Hound بعد هزيمة Sister of Parvos.'],
+['Kuva Brakk','تحصل عليه من Kuva Lich الذي يولّد وهو يحمل Kuva Brakk؛ اهزم الـLich باستخدام ترتيب Requiem الصحيح لتحصل على السلاح.'],
+['Kuva Kraken','تحصل عليه من Kuva Lich الذي يولّد وهو يحمل Kuva Kraken؛ اهزم الـLich باستخدام ترتيب Requiem الصحيح لتحصل على السلاح.'],
+['Kuva Shildeg','تحصل عليه من Kuva Lich الذي يولّد وهو يحمل Kuva Shildeg؛ اهزم الـLich باستخدام ترتيب Requiem الصحيح لتحصل على السلاح.'],
+['Kuva Ayanga','تحصل عليه من Kuva Lich الذي يولّد وهو يحمل Kuva Ayanga؛ اهزم الـLich باستخدام ترتيب Requiem الصحيح لتحصل على السلاح. وهو سلاح Arch-gun.'],
+['Kuva Sobek','تحصل عليه من Kuva Lich الذي يولّد وهو يحمل Kuva Sobek؛ اهزم الـLich باستخدام ترتيب Requiem الصحيح لتحصل على السلاح.'],
+['Tenet Glaxion','تحصل عليه من Sister of Parvos التي تحمل Tenet Glaxion؛ أنشئ الـSister من Candidate مؤهل ثم اهزمها باستخدام ترتيب Requiem الصحيح.']
+,['Karak Wraith','اجمع مخطط السلاح وأجزائه من مكافآت Invasion عندما تظهر أجزاء Karak Wraith ضمن مكافآت جهة Grineer؛ يلزم إكمال ثلاث مهمات للغزو وانتظار انتهاء الصراع.']
+,['Latron Wraith','اجمع مخطط السلاح وأجزاءه من مكافآت Invasion عندما تظهر أجزاء Latron Wraith ضمن مكافآت جهة Grineer؛ أكمل ثلاث مهمات للغزو وانتظر انتهاء الصراع.']
+,['Strun Wraith','اجمع مخطط السلاح وأجزاءه من مكافآت Invasion عندما تظهر أجزاء Strun Wraith ضمن مكافآت جهة Grineer؛ أكمل ثلاث مهمات للغزو وانتظر انتهاء الصراع.']
+,['Twin Vipers Wraith','اجمع مخطط السلاح وأجزاءه من مكافآت Invasion عندما تظهر أجزاء Twin Vipers Wraith ضمن مكافآت جهة Grineer؛ أكمل ثلاث مهمات للغزو وانتظر انتهاء الصراع.']
+,['Dera Vandal','اجمع أجزاء Dera Vandal من مكافآت Invasion التابعة لجهة Corpus، ثم راقب عروض Baro Ki’Teer للحصول على المخطط عند توفره.']
+,['Snipetron Vandal','اجمع أجزاء Snipetron Vandal من مكافآت Invasion التابعة لجهة Corpus؛ أكمل ثلاث مهمات للغزو وانتظر انتهاء الصراع.']
+,['Sheev','احصل على مخطط Sheev وأجزائه من مكافآت Invasion عندما تظهر ضمن مكافآت الغزو؛ يتطلب ذلك إكمال مهمات الغزو وانتظار حسم الصراع.']
+,['Ceramic Dagger','اشترِ المخطط من Nightwave Cred Offerings مقابل Cred، ثم اجمع الموارد المطلوبة وصنّعه في الـFoundry.']
+,['Dark Dagger','اشترِ المخطط من Nightwave Cred Offerings مقابل Cred، ثم اجمع الموارد المطلوبة وصنّعه في الـFoundry.']
+,['Dark Sword','اشترِ المخطط من Nightwave Cred Offerings مقابل Cred، ثم اجمع الموارد المطلوبة وصنّعه في الـFoundry.']
+,['Glaive','اشترِ المخطط من Nightwave Cred Offerings مقابل Cred، ثم اجمع الموارد المطلوبة وصنّعه في الـFoundry.']
+,['Heat Dagger','اشترِ المخطط من Nightwave Cred Offerings مقابل Cred، ثم اجمع الموارد المطلوبة وصنّعه في الـFoundry.']
+,['Heat Sword','اشترِ المخطط من Nightwave Cred Offerings مقابل Cred، ثم اجمع الموارد المطلوبة وصنّعه في الـFoundry.']
+,['Jaw Sword','اشترِ المخطط من Nightwave Cred Offerings مقابل Cred، ثم اجمع الموارد المطلوبة وصنّعه في الـFoundry.']
+,['Pangolin Sword','اشترِ المخطط من Nightwave Cred Offerings مقابل Cred، ثم اجمع الموارد المطلوبة وصنّعه في الـFoundry.']
+,['Plasma Sword','اشترِ المخطط من Nightwave Cred Offerings مقابل Cred، ثم اجمع الموارد المطلوبة وصنّعه في الـFoundry.']
+,['Azima','تحصل على مخططه ضمن مكافآت تسجيل الدخول التراكمية؛ إذا لم تختره في المرة الأولى، يظهر ضمن خيارات مراحل تسجيل الدخول اللاحقة.']
+,['Zenith','تحصل على مخططه ضمن خيارات مكافآت تسجيل الدخول التراكمية في مراحل 100/300/500/700 يومًا.']
+,['Zenistar','تحصل على مخططه ضمن خيارات مكافآت تسجيل الدخول التراكمية في مراحل 100/300/500/700 يومًا.']
+,['Sigma & Octantis','تحصل على مخططه ضمن خيارات مكافآت تسجيل الدخول التراكمية في مراحل 300/500/700 يومًا.']
+,['Verdilac','تحصل على مخططه وأجزائه من مكافآت Narmer Bounties في Orb Vallis أو Plains of Eidolon بحسب تدوير المكافآت.']
+,['Nepheri','تحصل على مخططه وأجزائه من مكافآت Narmer Bounties في Orb Vallis أو Plains of Eidolon بحسب تدوير المكافآت.']
+,['Korumm','تحصل على مخططه وأجزائه من مكافآت Narmer Bounties في Orb Vallis أو Plains of Eidolon بحسب تدوير المكافآت.']
+,['Prisma Grakata','اشترِ السلاح من Baro Ki’Teer مقابل Ducats وCredits عندما يظهر ضمن عروضه الدورية.']
+,['Prisma Gorgon','اشترِ السلاح من Baro Ki’Teer مقابل Ducats وCredits عندما يظهر ضمن عروضه الدورية.']
+,['Prisma Tetra','اشترِ السلاح من Baro Ki’Teer مقابل Ducats وCredits عندما يظهر ضمن عروضه الدورية.']
+,['Prisma Dual Cleavers','اشترِ السلاح من Baro Ki’Teer مقابل Ducats وCredits عندما يظهر ضمن عروضه الدورية.']
+,['Prisma Skana','اشترِ السلاح من Baro Ki’Teer مقابل Ducats وCredits عندما يظهر ضمن عروضه الدورية.']
+,['Prisma Machete','اشترِ السلاح من Baro Ki’Teer مقابل Ducats وCredits عندما يظهر ضمن عروضه الدورية.']
+,['Prisma Obex','اشترِ السلاح من Baro Ki’Teer مقابل Ducats وCredits عندما يظهر ضمن عروضه الدورية.']
+,['Prisma Veritux','اشترِ السلاح من Baro Ki’Teer مقابل Ducats وCredits عندما يظهر ضمن عروضه الدورية.']
+,['Supra Vandal','احصل على مخطط السلاح وأجزائه من عروض Baro Ki’Teer الدورية مقابل Ducats وCredits عند توفره.']
+,['Glaxion Vandal','احصل على مخطط السلاح وأجزائه من عروض Baro Ki’Teer الدورية مقابل Ducats وCredits عند توفره.']
+,['Dex Furis','تحصل عليه من مكافآت حدث ذكرى Warframe السنوي عند عودة مهمة Dex الخاصة به.']
+,['Dex Sybaris','تحصل عليه من مكافآت حدث ذكرى Warframe السنوي عند عودة مهمة Dex الخاصة به.']
+,['Dex Dakra','تحصل عليه من مكافآت حدث ذكرى Warframe السنوي عند عودة مهمة Dex الخاصة به.']
+,['Dex Nikana','تحصل عليه من مكافآت حدث ذكرى Warframe السنوي عند عودة مهمة Dex الخاصة به.']
+,['Quartakk','تحصل على مخططه من مكافآت Ghoul Purge Bounties في Plains of Eidolon، أو من مخطط السوق مقابل Credits.']
+
+];
+const uniqueWeapons=[...new Map(weapons.map(w=>[w[0],w])).values()];
+const list=document.getElementById('list'),search=document.getElementById('search'),empty=document.getElementById('empty'),count=document.getElementById('count'),overlay=document.getElementById('overlay');
+function render(){const q=search.value.trim().toLowerCase();const filtered=uniqueWeapons.filter(w=>w[0].toLowerCase().includes(q));list.innerHTML='';filtered.forEach(w=>{const b=document.createElement('button');b.type='button';b.className='weapon';b.textContent=w[0];b.addEventListener('click',()=>openWeapon(w));list.appendChild(b)});empty.style.display=filtered.length?'none':'block';count.textContent=`${uniqueWeapons.length} سلاح مدرج`}
+function openWeapon(w){document.getElementById('weaponName').textContent=w[0];document.getElementById('weaponInfo').textContent=w[1];overlay.classList.add('show');document.getElementById('close').focus()}
+function closeWeapon(){overlay.classList.remove('show')}
+search.addEventListener('input',render);document.getElementById('close').addEventListener('click',closeWeapon);overlay.addEventListener('click',e=>{if(e.target===overlay)closeWeapon()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWeapon()});render();
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d218e6552f884a3c8844a413f642e78c"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>موسوعة زعماء الكواكب والعوالم المفتوحة | إعصار</title>
+<style>
+:root{--bg:#090909;--panel:#141414;--panel2:#1b1b1b;--gold:#d6ad55;--gold2:#f2d58b;--text:#f2eee5;--muted:#aaa49a;--line:#403522;--green:#9acb9a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#211b10 0,#090909 48%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{padding:30px 18px 22px;text-align:center;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#17130caa,transparent)}
+.brand{color:var(--gold);font-size:13px;letter-spacing:2px;margin-bottom:9px}
+h1{margin:0;color:var(--gold2);font-size:clamp(24px,4vw,38px)}.sub{color:var(--muted);margin:12px auto 0;max-width:850px;line-height:1.9;font-size:14px}
+.wrap{max-width:1100px;margin:24px auto;padding:0 16px 50px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+input{flex:1;min-width:220px;background:#101010;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--text);font-size:15px;outline:none}
+input:focus{border-color:var(--gold)}.count{border:1px solid var(--line);border-radius:10px;padding:12px 16px;color:var(--gold2);background:#15120d;display:flex;align-items:center;font-size:14px}
+.group{margin:24px 0}.group h2{font-size:18px;color:var(--gold2);border-bottom:1px solid var(--line);padding:0 0 10px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:9px}
+.boss{background:linear-gradient(135deg,#191919,#111);border:1px solid #393126;border-radius:9px;color:var(--text);padding:14px;text-align:right;cursor:pointer;transition:.18s;min-height:58px;font-size:14px}
+.boss:hover{border-color:var(--gold);transform:translateY(-2px);background:#211b10}
+.boss small{display:block;color:var(--muted);font-size:11px;margin-top:6px}
+.tag{display:inline-block;color:#cbb477;border:1px solid #59472a;border-radius:20px;padding:3px 8px;font-size:10px;margin-top:7px}
+.note{background:#15120d;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:#c9c1b2;line-height:1.9;font-size:13px;margin:18px 0}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:5;align-items:center;justify-content:center;padding:16px}
+.modal.show{display:flex}.box{width:min(650px,100%);max-height:85vh;overflow:auto;background:#151515;border:1px solid var(--gold);border-radius:14px;padding:22px;box-shadow:0 20px 80px #000}
+.box h3{margin:0 0 8px;color:var(--gold2);font-size:23px}.where{color:var(--gold);font-size:13px;margin-bottom:15px}
+.box p{line-height:1.95;color:#ddd8ce;font-size:14px;margin:10px 0}
+.box strong{color:var(--gold2)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.close,.source{border:1px solid var(--line);background:#211b10;color:var(--gold2);border-radius:8px;padding:10px 16px;text-decoration:none;cursor:pointer;font-size:13px}
+.close{background:#2a2112;border-color:var(--gold)}.foot{text-align:center;color:#777;font-size:11px;margin-top:28px}
+.empty{display:none;color:var(--muted);padding:24px;text-align:center;border:1px dashed var(--line);border-radius:10px}
+@media(max-width:560px){header{padding-top:22px}.grid{grid-template-columns:1fr 1fr}.boss{padding:12px;font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">E3SAR07 • مكتبة إعصار</div>
+<h1>موسوعة زعماء الكواكب والعوالم المفتوحة</h1>
+<p class="sub">مرجع تفاعلي لمواجهات الزعماء المرتبطة بكواكب خريطة النجوم والعوالم المفتوحة. اضغط على اسم الزعيم لعرض موقعه وطريقة الوصول إليه وملاحظات المواجهة.</p>
+</header>
+<main class="wrap">
+<div class="toolbar">
+<input id="search" type="search" placeholder="ابحث باسم الزعيم أو الكوكب أو المهمة..." autocomplete="off">
+<div class="count" id="count">—</div>
+</div>
+<div class="note"><strong>دليل اختيار الضرر:</strong> التوصية المعروضة لكل زعيم مبنية على ضعف فصيله المعلن في تحديث Jade Shadows، مع استثناء المواجهات التي لها آليات أو مقاومات خاصة. قدّم دائمًا رمز <strong>Suggested Damage</strong> في عقدة المهمة ومدخل العدو في Codex على أي توصية عامة؛ فالزعيم قد يمتلك حصانة أو نقاط ضعف أو Damage Attenuation خاصة.</div>
+<div id="groups"></div>
+<div class="empty" id="empty">لا توجد نتائج مطابقة لبحثك.</div>
+<div class="note"><strong>حدود هذا الإصدار:</strong> يركز الدليل على زعماء الكواكب والعوالم المفتوحة. لا يحصي زعماء Duviri أو Railjack Proxima أو المواجهات المستقلة عن الكواكب. كما يفصل المواجهات الدورية/الاختيارية والأعداء النخبة عن زعماء الاغتيال الأساسيين. Thermia Fractures نشاط تمهيدي مرتبط بقتال Exploiter Orb وليست زعيمًا بحد ذاتها.</div>
+<div class="foot">إعداد مكتبة إعصار e3sar07 • أسماء اللعبة الإنجليزية محفوظة لتسهيل البحث داخل Warframe</div>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="box">
+<h3 id="modalTitle"></h3><div class="where" id="modalWhere"></div>
+<div id="modalBody"></div>
+<div class="actions"><button class="close" id="close">إغلاق</button><a class="source" id="source" target="_blank" rel="noopener">مرجع رسمي</a></div>
+</div>
+</div>
+<script>
+const data=[
+{group:"عطارد • Mercury",items:[
+["Captain Vor","Tolstoj — Assassination","زعيم اغتيال عطارد. تبدأ المواجهة عند الوصول إلى ساحة الزعيم في مهمة Tolstoj. يظهر أيضًا لاحقًا ضمن مواجهة مزدوجة على Ceres.","https://www.warframe.com/en/guides/quest-guide/vors-prize"],
+["Corrupted Vor","Void — يظهر في مهام Void عالية المستوى","مواجهة اختيارية تظهر أثناء بعض مهام الـVoid، وليست عقدة اغتيال مستقلة على كوكب. أدرج هنا لأنه مرتبط بعقد الـVoid على خريطة النجوم.","https://www.warframe.com/en/"]
+]},
+{group:"الزهرة • Venus",items:[
+["The Jackal","Fossa — Assassination","زعيم Corpus في مهمة اغتيال Fossa. تعتمد المواجهة على التعامل مع أطرافه وآليات الحماية ثم استغلال نوافذ الضرر.","https://www.warframe.com/en/"],
+["Profit-Taker Orb","Orb Vallis — Enrichment Labs / Fortuna","زعيم العالم المفتوح Orb Vallis. يتطلب فتح سلسلة المواجهات لدى Solaris United والتقدم في رتبة Vox Solaris. يمتلك درعًا متكيفًا مع أنواع الضرر، وتُستخدم الأسلحة الثقيلة Archguns ضمن المواجهة.","https://www.warframe.com/en/news/fortuna-the-profit-taker-1"],
+["Exploiter Orb","Orb Vallis — Deck 12","زعيم Orb Mother الثاني في Orb Vallis. يرتبط الوصول إلى المواجهة بـDeck 12 وDiluted Thermia التي تُجمع من Thermia Fractures. هذه الشقوق نشاط تحضيري وليست زعيمًا.","https://forums.warframe.com/topic/1076560-ps4-xb1-switch-operation-buried-debts-escalation/"]
+]},
+{group:"الأرض • Earth",items:[
+["Councilor Vay Hek","Oro — Assassination","زعيم Grineer في مهمة اغتيال Oro. تتضمن المواجهة مراحل يتحرك فيها Vay Hek بين نقاط القتال، ويجب استهدافه عندما يكشف عن نفسه.","https://www.warframe.com/en/"],
+["Teralyst","Plains of Eidolon — Cetus","أول Eidolon؛ يظهر ليلًا في سهول إيدولون. تبدأ مطاردته من السهول، وتعتمد المواجهة على الـOperator/Amps وإزالة الحماية المرتبطة بأطرافه ثم التعامل مع نواته.","https://www.warframe.com/en/news/shrine-of-the-eidolon-arrives-march-6"],
+["Gantulyst","Plains of Eidolon — Eidolon Hunt","Eidolon أكبر وأقوى من Teralyst، يظهر ضمن صيد الإيدولون الليلي بعد استيفاء متطلبات الاستدعاء. يتطلب تنسيقًا في إسقاط الحماية والتعامل مع هجماته.","https://www.warframe.com/en/news/shrine-of-the-eidolon-arrives-march-6"],
+["Hydrolyst","Plains of Eidolon — Eidolon Hunt","المرحلة الأعلى من ثلاثية Eidolon. مواجهة ليلية متقدمة تتضمن هجمات Sentient ذات طابع سام، وتُعد خاتمة صيد الثلاثية.","https://www.warframe.com/en/news/shrine-of-the-eidolon-arrives-march-6"],
+["Tusk Thumper","Plains of Eidolon — Free Roam","آلة Grineer مدرعة تتجول في السهول، وتوجد لها نسخ Tusk Thumper وBull وDoma. تُعامل في الدليل كعائلة زعيم ميداني واحدة مع توضيح اختلاف النسخ؛ استهدف نقاط الضعف المكشوفة في الأرجل.","https://www.warframe.com/en/"],
+["Hemocyte","Plains of Eidolon — Operation: Plague Star","زعيم Infested مؤقت مرتبط بعودة فعالية Plague Star، وليس مواجهة دائمة متاحة طوال الوقت. أُدرج ضمن الزعماء الدوريين المرتبطين بالأرض.","https://www.warframe.com/en/"]
+]},
+{group:"المريخ • Mars",items:[
+["Lieutenant Lech Kril","War — Assassination","زعيم Grineer في عقدة War. تتطلب المواجهة تعطيل نظام التبريد الخاص به ثم استغلال نافذة تعرضه للضرر.","https://www.warframe.com/en/"],
+]},
+{group:"فوبوس • Phobos",items:[
+["The Sergeant","Iliad — Assassination","زعيم Corpus في عقدة Iliad. مواجهة اغتيال مباشرة؛ موقعه هو عقدة الاغتيال على Phobos.","https://www.warframe.com/en/"]
+]},
+{group:"سيريس • Ceres",items:[
+["Captain Vor & Lieutenant Lech Kril","Exta — Assassination","قتال زعيمين في ساحة واحدة. يُحتسب كـمواجهة واحدة في عداد المواجهات، مع بقاء كل اسم ظاهرًا للبحث.","https://www.warframe.com/en/"]
+]},
+{group:"المشتري • Jupiter",items:[
+["Alad V","Themisto — Assassination","زعيم Corpus في Themisto. يرافقه Zanuka، وتتطلب المواجهة التعامل مع تحركاته ومعاونة Zanuka.","https://www.warframe.com/en/"],
+["Ropalolyst","The Ropalolyst — Assassination","زعيم Sentient طائر في عقدة مخصصة على Jupiter. تتضمن المواجهة استخدام المنصات/الأجهزة المحيطة لإضعافه ثم إتمام مراحل القتال. تُفتح بعد التقدم في القصة المطلوبة.","https://www.warframe.com/en/patch-notes/pc/25-0-0"]
+]},
+{group:"أوروبا • Europa",items:[
+["The Raptors","Naamah — Assassination","مجموعة من آلات Corpus الجوية. لا تنتهي المواجهة بمجرد إطلاق النار؛ يجب التعامل مع وحدات Raptors وآلية القنابل/المفاعل في ساحة القتال.","https://www.warframe.com/en/"]
+]},
+{group:"زحل • Saturn",items:[
+["General Sargas Ruk","Tethys — Assassination","زعيم Grineer في Tethys. درعه لا يسمح بإلحاق الضرر باستمرار؛ انتظر فتح نقاط الضعف أثناء هجماته واستهدفها.","https://www.warframe.com/en/"]
+]},
+{group:"أورانوس • Uranus",items:[
+["Tyl Regor","Titania — Assassination","زعيم Grineer في مختبرات Uranus. تتوزع المواجهة على مراحل داخل الساحة، ويستخدم Regor الحركة والاندفاع والهجمات القريبة.","https://www.warframe.com/en/"]
+]},
+{group:"نبتون • Neptune",items:[
+["Hyena Pack","Psamathe — Assassination","مجموعة من وحدات Hyena الآلية، لكل منها قدرات قتالية مختلفة. المواجهة ضد المجموعة وليست ضد عدو منفرد.","https://www.warframe.com/en/"],
+["Razorback","Razorback Armada — عقدة فعالية دورية","زعيم Corpus ثقيل يظهر خلال فعالية Razorback Armada عندما تكون متاحة. يتطلب تعطيل دفاعاته عبر وحدات Bursa/آلية الاختراق قبل إلحاق الضرر به؛ ليس عقدة دائمة.","https://www.warframe.com/en/"]
+]},
+{group:"بلوتو • Pluto",items:[
+["Ambulas","Hades — Assassination","آلة Corpus ضخمة في Hades. تتضمن المواجهة إسقاط Ambulas ثم اختراقه/السيطرة عليه وحمايته خلال مرحلة الإرسال قبل تكرار الدورة.","https://www.warframe.com/en/"]
+]},
+{group:"سيدنا • Sedna",items:[
+["Kela De Thaym","Merrow — Assassination","زعيمة Grineer في Merrow. تتضمن المواجهة ألغازًا/أهدافًا تفاعلية في الساحة، ثم مراحل قتال تتخللها هجمات مدفعية.","https://www.warframe.com/en/"]
+]},
+{group:"إيريس • Eris",items:[
+["Jordas Golem","Jordas Golem — Assassination","زعيم Infested ضخم في مهمة Archwing على Eris. القتال يجري في الفضاء ويتطلب تجهيز Archwing وأسلحته.","https://www.warframe.com/en/"],
+["Mutalist Alad V","Mutalist Alad V — Assassination","نسخة Infested من Alad V في عقدة اغتيال على Eris. تتضمن المواجهة فترات حماية/مناعة مرتبطة بالعدو المرافق؛ استغل لحظات انكشافه.","https://www.warframe.com/en/"]
+]},
+{group:"ديموس • Deimos",items:[
+["Lephantis","Magnacidium — Assassination","زعيم Infested متعدد الرؤوس في أعماق Deimos. يتكون القتال من مرحلتين، ويجب انتظار انكشاف نقاط الضعف في كل رأس قبل إطلاق النار.","https://www.warframe.com/en/"],
+["Zealoid Prelate","Exequias — Assassination","زعيم Infested مرتبط بقصة The Emissary. عندما يصبح محصنًا، ابحث عن Zealoid Bastion وخذ Arlo’s Flame لتتمكن من إلحاق الضرر به ضمن نطاق الضوء.","https://www.warframe.com/en/news/deimos-arcana"],
+["The Fragmented Suzerain","Effervo — Assassination (Albrecht’s Laboratories)","زعيم من فصيل Murmur في عقدة Effervo على Deimos ضمن Albrecht’s Laboratories. تتطلب المواجهة التقدم في أهداف المهمة ومواجهة Fragmented One.","https://www.warframe.com/en/patch-notes/pc/34-0-0"],
+["Necramech Guardians","Cambion Drift — Isolation Vaults","حراس Necramech معادون يظهرون خلال Isolation Vault Bounties. هذه مواجهات زعماء فرعية/حراس نشاط وليست زعيمًا واحدًا دائمًا؛ تختلف الآلات بحسب المهمة والمرحلة.","https://www.warframe.com/en/news/necramechs-guide"]
+]},
+{group:"زعماء يظهرون على عقد الكواكب عند توفر شروط خاصة",items:[
+["Phorid","Assassination Node أثناء Infested Invasion","يحل Phorid محل زعيم عقدة اغتيال كوكبية عندما تصل عدوى Infested إلى تلك العقدة. موقعه يتغير مع الغزو، لذلك لا يرتبط بكوكب ثابت.","https://www.warframe.com/en/"],
+]}
+];
+const groups=document.getElementById('groups'), search=document.getElementById('search'), count=document.getElementById('count'), empty=document.getElementById('empty');
+function render(q=''){
+ groups.innerHTML='';let shown=0;
+ data.forEach((g,gi)=>{const matches=g.items.filter(x=>(g.group+' '+x.join(' ')).toLowerCase().includes(q.toLowerCase()));if(!matches.length)return;
+ const sec=document.createElement('section');sec.className='group';const h=document.createElement('h2');h.textContent=g.group;sec.appendChild(h);
+ const grid=document.createElement('div');grid.className='grid';
+ matches.forEach((b)=>{shown++;const btn=document.createElement('button');btn.className='boss';btn.innerHTML=`${b[0]}<small>${b[1]}</small>`;btn.addEventListener('click',()=>openBoss(b));grid.appendChild(btn)});
+ sec.appendChild(grid);groups.appendChild(sec);
+ });
+ count.textContent=`${shown} نتيجة`;empty.style.display=shown?'none':'block';
+}
+function damageAdvice(b){
+ const n=b[0];
+ if(["Teralyst","Gantulyst","Hydrolyst"].includes(n))
+  return ["للدرع: استخدم ضرر Void من الـAmp. بعد إسقاط الدرع، Radiation مع Cold خيار مناسب وفق ضعف فصيل Sentient. ركّز على Critical Chance وCritical Damage؛ لا تعتمد على Status Effects لأنها لا تعمل بالطريقة المعتادة ضد Eidolons.","مواجهة خاصة: آليات الدرع والأطراف أهم من اختيار عنصر واحد، كما أن ضرر الزعيم يخضع لقواعد خاصة."];
+ if(n==="Profit-Taker Orb")
+  return ["لا يوجد دمج عنصري ثابت يكفي وحده: درع Profit-Taker يتبدّل نوعه، لذلك جهّز سلاحًا أو أكثر يغطي أنواع الضرر المطلوبة وبدّل وفق رمز الدرع الظاهر. جهّز كذلك Archgun للمراحل التي تتطلبه.","لا تطبق توصية Corpus العامة بصورة عمياء على درع Orb المتكيف."];
+ if(n==="Exploiter Orb")
+  return ["لا أوصي بدمج واحد على أنه ضعف مضمون لهذا الزعيم. نجاح المواجهة يعتمد أساسًا على آليات فتح فتحات التبريد واستهدافها، ثم التعامل مع مراحل القتال؛ اتبع مؤشرات المواجهة بدل الاعتماد على Viral أو Corrosive وحدهما.","Thermia مطلوبة لبدء المواجهة، لكنها ليست نوع ضرر."];
+ if(n==="Ropalolyst")
+  return ["Radiation + Cold؛ فصيل Sentient ضعيف أمام Radiation وCold وفق نظام مقاومات الفصائل. استهدف مراحل الضعف ونقاط المواجهة.","قد تتكيف وحدات Sentient مع أنواع الضرر أثناء القتال؛ لا تكرر نوعًا واحدًا بلا انتباه."];
+ if(n==="The Fragmented Suzerain")
+  return ["Radiation + Electricity؛ فصيل Murmur ضعيف أمامهما ومقاوم لـViral وفق جدول الفصائل الرسمي.","إذا أظهرت صفحة العدو في Codex أو رمز المهمة مقاومة مختلفة، قدّم المعلومة الظاهرة داخل اللعبة."];
+ if(n==="Necramech Guardians")
+  return ["Radiation + Electricity؛ هذه توصية فصيل Murmur/الـRogue Necramechs. استهدف نقاط الضعف المكشوفة ولا تعتمد على إطلاق النار على الدرع الأمامي.","آليات الـNecramech ونقاط الضعف قد تكون أهم من الدمج وحده."];
+ if(n==="Lephantis"||n==="Zealoid Prelate"||n==="Hemocyte"||n==="Phorid"||n==="Juggernaut Behemoth")
+  return ["Heat + Slash؛ هذه توصية فصيل Infested العام. ضد أعداء Deimos Infested تحديدًا، استخدم Blast + Gas بدل Viral لأن فصيل Deimos Infested يقاوم Viral.","بعض الزعماء لديهم مراحل حصانة أو نقاط ضعف خاصة؛ انتظر انكشاف نقطة الضعف قبل إطلاق النار."];
+ if(n==="Tusk Thumper")
+  return ["Corrosive + Impact وفق ضعف Grineer العام. الأهم هو إصابة المفاصل/نقاط الضعف المكشوفة؛ إطلاق النار على الدرع لا يعوّض التصويب الخاطئ.","تحديث 40.0.2 أزال Damage Attenuation عن Tusk Thumpers، لكن آلية نقاط الضعف ما زالت أساسية."];
+ if(n==="Captain Vor & Lieutenant Lech Kril"||n==="Lieutenant Lech Kril"||n==="Councilor Vay Hek"||n==="General Sargas Ruk"||n==="Kela De Thaym"||n==="Tyl Regor"||n==="Captain Vor")
+  return ["Corrosive + Impact؛ هذه أفضل نقطة بداية ضد فصيل Grineer وفق نقاط الضعف العامة. إذا كانت نسختك من العدو مصنفة ضمن فصيل فرعي، راجع Suggested Damage في عقدة المهمة.","لا تتجاهل مراحل كشف نقاط الضعف الخاصة بكل زعيم."];
+ if(n==="The Sergeant"||n==="The Jackal"||n==="Alad V"||n==="The Raptors"||n==="Hyena Pack"||n==="Ambulas"||n==="Razorback")
+  return ["Magnetic + Puncture؛ هذه توصية فصيل Corpus العامة. يمكن أن يكون Toxin مفيدًا تكتيكيًا لتجاوز الدروع الواقية، لكنه ليس بديلًا عن مراعاة مقاومات الزعيم وآلياته.","إذا كانت المواجهة تعرض مقاومة أو ضعفًا خاصًا في Codex/عقدة المهمة، اتبع ذلك بدل التوصية العامة."];
+ if(n==="Corrupted Vor")
+  return ["Viral + Puncture؛ هذه توصية فصيل Orokin. انتبه إلى أن بعض مراحل Vor محمية، ويجب انتظار نافذة تعرضه للضرر.","لا تخلط بين Captain Vor العادي (Grineer) وCorrupted Vor (Orokin)."];
+ if(n==="Jordas Golem")
+  return ["ابدأ بمراجعة Suggested Damage لعقدة Eris وفصيل Infested: Heat + Slash توصية عامة. تذكّر أن هذه مواجهة Archwing، لذا يجب أن يكون الضرر على سلاح Archwing مناسبًا.","آلية القتال الفضائي ومتطلبات Archwing مؤثرة بقدر اختيار العناصر."];
+ return ["لم أضع دمجًا خاصًا لهذا الزعيم دون دليل كافٍ على ضعف فردي مؤكد. استخدم Suggested Damage الظاهر في عقدة المهمة، ثم افتح Codex للعدو وتحقق من نقاط الضعف والمقاومات قبل تعديل السلاح.","توصيات الفصائل العامة: Grineer = Corrosive + Impact؛ Corpus = Magnetic + Puncture؛ Infested = Heat + Slash؛ Orokin = Viral + Puncture؛ Sentient = Radiation + Cold؛ Murmur = Radiation + Electricity؛ Deimos Infested = Blast + Gas."];
+}
+function openBoss(b){
+ document.getElementById('modalTitle').textContent=b[0];
+ document.getElementById('modalWhere').textContent=b[1];
+ const advice=damageAdvice(b);
+ document.getElementById('modalBody').innerHTML=`<p>${b[2]}</p><p><strong>أفضل دمج/نوع ضرر مقترح:</strong><br>${advice[0]}</p><p><strong>تنبيه قتالي:</strong><br>${advice[1]}</p>`;
+ const a=document.getElementById('source');a.href=b[3];a.style.display=b[3].endsWith('/en/')?'none':'inline-block';
+ document.getElementById('modal').classList.add('show');
+}
+search.addEventListener('input',e=>render(e.target.value.trim()));
+document.getElementById('close').onclick=()=>document.getElementById('modal').classList.remove('show');
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('modal').classList.remove('show')});
+render();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d218e6552f884a3c8844a413f642e78c"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

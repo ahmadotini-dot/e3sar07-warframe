@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موسوعة متطلبات رفع السمعة | إعصار</title>
+<style>
+:root{--bg:#090a0d;--panel:#13151b;--panel2:#1a1d25;--gold:#d6ad55;--gold2:#f0d58b;--text:#eee9dc;--muted:#aaa394;--line:#38332a;--green:#82c99b;--red:#e59a83}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#292318 0,#0b0c10 42%,#07080a 100%);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{padding:42px 20px 30px;text-align:center;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#17140f99,transparent)}
+.logo{color:var(--gold);font-weight:bold;letter-spacing:2px;font-size:13px}.wrap{max-width:1180px;margin:auto;padding:24px}
+h1{margin:8px 0;color:var(--gold2);font-size:clamp(25px,4vw,40px)}header p{color:var(--muted);max-width:760px;margin:8px auto}
+.notice{background:#211d14;border:1px solid #6d5629;border-right:4px solid var(--gold);padding:14px 17px;border-radius:10px;margin:18px 0;color:#e9d9b2}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.controls input,.controls select{background:var(--panel);color:var(--text);border:1px solid var(--line);padding:12px 14px;border-radius:9px;font:inherit;min-width:190px;flex:1}
+.group-title{color:var(--gold2);margin:28px 0 12px;font-size:20px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:13px;padding:17px;cursor:pointer;transition:.2s}
+.card:hover,.card.active{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 25px #0006}
+.card h3{margin:0 0 5px;color:var(--gold2);font-size:18px}.sub{color:var(--muted);font-size:13px}.badge{display:inline-block;border:1px solid #64512c;color:var(--gold2);border-radius:30px;padding:2px 9px;font-size:11px;margin-top:10px}
+.details{margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:none}.details.show{display:block}
+.details h2{margin-top:0;color:var(--gold2)}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:600px;margin:12px 0}th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th{background:#282216;color:var(--gold2)}td{color:#e4dfd3}
+.pending{color:var(--red);font-size:12px}.ok{color:var(--green);font-size:12px}
+.small{color:var(--muted);font-size:13px}
+footer{border-top:1px solid var(--line);margin-top:35px;padding:22px;text-align:center;color:var(--muted);font-size:12px}
+a{color:var(--gold2)}.tag{font-size:12px;color:var(--muted)}
+@media(max-width:600px){.wrap{padding:15px}.details{padding:13px}}
+</style>
+</head>
+<body>
+<header><div class="logo">E3SAR07 • WARFRAME DATABASE</div><h1>موسوعة متطلبات رفع السمعة</h1><p>مرجع تفاعلي للنقابات والقبائل في Warframe: رتب السمعة، نقاط الترقية، والتضحيات المطلوبة للوصول إلى أعلى رتبة.</p></header>
+<main class="wrap">
+<div class="notice"><strong>تنبيه توثيقي:</strong> هذه نسخة تأسيسية. أدرجت متطلبات السمعة العامة والبيانات التي أمكن التحقق منها، ووضعت علامة «تحتاج مراجعة» أمام التضحيات التي لم أتمكن من توثيقها من مصدر موثوق في هذه المرحلة. لن أضع مواد أو أعدادًا بالتخمين.</div>
+<div class="controls">
+<input id="search" type="search" placeholder="ابحث باسم النقابة أو المنطقة...">
+<select id="filter"><option value="all">كل الفئات</option><option value="open">نقابات العوالم المفتوحة</option><option value="relay">نقابات المرحلات</option><option value="special">نقابات خاصة</option></select>
+</div>
+<h2 class="group-title">اختر النقابة لعرض متطلبات الرتب</h2>
+<div class="grid" id="cards"></div>
+<section class="details" id="details" aria-live="polite"></section>
+<h2 class="group-title">ملاحظات مهمة عن نظام السمعة</h2>
+<ul>
+<li>لكل نقابة حد يومي مستقل للسمعة في معظم الحالات، لكن طرق كسب السمعة تختلف بين نقابة وأخرى.</li>
+<li>نقابات العوالم المفتوحة تعتمد غالبًا على الرموز أو الموارد أو الأنشطة الخاصة بها، بينما نقابات المرحلات تعتمد على التعهد والمهام والميداليات.</li>
+<li>لا تخلط بين كمية السمعة المطلوبة لفتح الرتبة وبين المواد التي يطلبها التقديم للرتبة؛ فهما متطلبان منفصلان.</li>
+<li>قد تتغير المتطلبات أو طرق التقدم مع التحديثات، لذلك يجب مراجعة البيانات داخل اللعبة بعد كل تحديث كبير.</li>
+</ul>
+<h2 class="group-title">المصادر</h2>
+<p class="small">المصدر الرسمي لشرح نظام النقابات: <a href="https://support.warframe.com/hc/en-us/articles/38802406697229-Syndicates" target="_blank" rel="noopener">Warframe Support – Syndicates</a>، ودليل Digital Extremes: <a href="https://www.warframe.com/en/news/warframe-syndicates-guide" target="_blank" rel="noopener">Syndicates Guide</a>. تمت الاستعانة بقاعدة Warframe Codex للمراجعة التفصيلية لبعض جداول الرتب، مع تمييز البيانات غير المكتملة.</p>
+</main>
+<footer>إعصار e3sar07 • موسوعة Warframe العربية</footer>
+<script>
+const commonRanks=[
+{rank:"الرتبة 1",standing:"الرتبة الابتدائية",offer:"—"},
+{rank:"الرتبة 2",standing:"5,000",offer:"تختلف حسب النقابة"},
+{rank:"الرتبة 3",standing:"22,000",offer:"تختلف حسب النقابة"},
+{rank:"الرتبة 4",standing:"44,000",offer:"تختلف حسب النقابة"},
+{rank:"الرتبة 5",standing:"70,000",offer:"تختلف حسب النقابة"},
+{rank:"الرتبة 6",standing:"99,000",offer:"تختلف حسب النقابة"}
+];
+const syndicates=[
+{name:"Ostrons",ar:"الأوسترون",place:"Cetus – الأرض",type:"open",method:"المكافآت، صيد الأسماك، التعدين والتبادل مع التجار.",status:"تحتاج مراجعة تفصيلية للتضحيات"},
+{name:"The Quills",ar:"الكويلز",place:"Cetus – الأرض",type:"open",method:"تسليم Sentient Cores والأنوية المحسّنة.",status:"تحتاج مراجعة تفصيلية للتضحيات"},
+{name:"Solaris United",ar:"سولاريس المتحدة",place:"Fortuna – الزهرة",type:"open",method:"Debt-Bonds وأنشطة Orb Vallis والتبادل مع التجار.",status:"تحتاج مراجعة تفصيلية للتضحيات"},
+{name:"Vox Solaris",ar:"فوكس سولاريس",place:"Fortuna – الزهرة",type:"open",method:"Toroids وموارد Orb Vallis ومكافآت Profit-Taker.",status:"تحتاج مراجعة تفصيلية للتضحيات"},
+{name:"Ventkids",ar:"أطفال الفتحات",place:"Fortuna – الزهرة",type:"open",method:"سباقات K-Drive وسلاسل الحركات.",status:"موثق: الترقية لا تتطلب مواد إضافية"},
+{name:"Entrati",ar:"عائلة إنتـراتي",place:"Necralisk – ديموس",type:"open",method:"تحويل رموز أفراد العائلة إلى Standing لدى Grandmother.",status:"موثق: تفاصيل التضحيات مدرجة"},
+{name:"Necraloid",ar:"نيكرالويد",place:"Necralisk – ديموس",type:"open",method:"تسليم Orokin Matrices إلى Loid.",status:"موثق: تفاصيل التضحيات مدرجة"},
+{name:"The Holdfasts",ar:"الحراس الصامدون",place:"Chrysalith – Zariman",type:"open",method:"تسليم Voidplumes والأنشطة في Zariman.",status:"تحتاج مراجعة تفصيلية للتضحيات"},
+{name:"Cavia",ar:"كافيا",place:"Sanctum Anatomica – ديموس",type:"open",method:"جمع وتسليم Voca وأنشطة مختبرات Albrecht.",status:"تحتاج مراجعة تفصيلية للتضحيات"},
+{name:"The Hex",ar:"هيكس",place:"Höllvania – 1999",type:"special",method:"مكافآت Höllvania وأنشطة النقابة؛ نظام التقدم يتضمن Chemistry مع الأعضاء.",status:"يحتاج عرض نظام الرتب والعلاقات بشكل منفصل"},
+{name:"Cephalon Simaris",ar:"سيفالون سيماريس",place:"المرحلات – Sanctuary",type:"special",method:"Synthesis ومسح الأهداف.",status:"نظام سمعة مستقل؛ يحتاج جدول ترقية منفصل"},
+{name:"Conclave",ar:"الكونكليف",place:"المرحلات",type:"special",method:"أنشطة PvP الخاصة بالكونكليف.",status:"يحتاج مراجعة جدول الرتب الحالي"},
+{name:"Steel Meridian",ar:"ستيل ميريديان",place:"المرحلات",type:"relay",method:"التعهد، مهام النقابة والميداليات.",status:"رتب النقابات الست التقليدية"},
+{name:"Arbiters of Hexis",ar:"حكّام هيكسيس",place:"المرحلات",type:"relay",method:"التعهد، مهام النقابة والميداليات.",status:"رتب النقابات الست التقليدية"},
+{name:"Cephalon Suda",ar:"سيفالون سودا",place:"المرحلات",type:"relay",method:"التعهد، مهام النقابة والميداليات.",status:"رتب النقابات الست التقليدية"},
+{name:"The Perrin Sequence",ar:"تسلسل بيرين",place:"المرحلات",type:"relay",method:"التعهد، مهام النقابة والميداليات.",status:"رتب النقابات الست التقليدية"},
+{name:"Red Veil",ar:"الحجاب الأحمر",place:"المرحلات",type:"relay",method:"التعهد، مهام النقابة والميداليات.",status:"رتب النقابات الست التقليدية"},
+{name:"New Loka",ar:"نيو لوكا",place:"المرحلات",type:"relay",method:"التعهد، مهام النقابة والميداليات.",status:"رتب النقابات الست التقليدية"}
+];
+const offerings={
+"Ventkids":[
+["الرتبة 2 – Glinty","5,000","لا توجد تضحية؛ السمعة فقط"],
+["الرتبة 3 – Whozit","22,000","لا توجد تضحية؛ السمعة فقط"],
+["الرتبة 4 – Proper Felon","44,000","لا توجد تضحية؛ السمعة فقط"],
+["الرتبة 5 – Primo","70,000","لا توجد تضحية؛ السمعة فقط"],
+["الرتبة 6 – Logical","99,000","لا توجد تضحية؛ السمعة فقط"]
+],
+"Entrati":[
+["الرتبة 2 – Stranger","5,000","6 Benign Infested Tumor + 6 Ferment Bladder"],
+["الرتبة 3 – Acquaintance","22,000","Keratinos Blade Blueprint ×1 + Father Token ×1 + Daughter Token ×1"],
+["الرتبة 4 – Associate","44,000","Sly Vulpaphyla Tag ×3 + Vizier Predasite Tag ×3 + Mother Token ×1 + Son Token ×1"],
+["الرتبة 5 – Friend","70,000","Zarim Mutagen Blueprint ×1 + Arioli Mutagen Blueprint ×1 + Father Token ×1 + Son Token ×1"],
+["الرتبة 6 – Family","99,000","Seriglass Shard ×1 + Mother Token ×1 + Father Token ×1"]
+],
+"Necraloid":[
+["الرتبة 2 – Clearance Agnesis","5,000","Orokin Orientation Matrix ×10 + Void Traces ×150 + Zymos Barrel Blueprint ×1 + Father Tokens ×20"],
+["الرتبة 3 – Clearance Modus","22,000","Orokin Ballistics Matrix ×15 + Void Traces ×250 + Sepulcrum Barrel Blueprint ×1 + Father Tokens ×20"],
+["الرتبة 4 – Clearance Odima","44,000","Orokin Animus Matrix ×15 + Void Traces ×350 + Trumna Barrel Blueprint ×1 + Father Tokens ×20"]
+]
+};
+function rankRows(name){
+ if(offerings[name]) return offerings[name].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+ return commonRanks.slice(1).map(r=>`<tr><td>${r.rank}</td><td>${r.standing}</td><td class="pending">تحتاج مراجعة من بيانات اللعبة الحالية قبل اعتمادها لهذه النقابة</td></tr>`).join("");
+}
+function render(list){
+ const root=document.getElementById("cards");
+ root.innerHTML=list.map(s=>`<article class="card" data-name="${s.name}" data-type="${s.type}" onclick="showDetails('${s.name}')"><h3>${s.ar}</h3><div class="sub">${s.name}</div><div class="sub">${s.place}</div><span class="badge">${s.status}</span></article>`).join("");
+}
+function showDetails(name){
+ const s=syndicates.find(x=>x.name===name), box=document.getElementById("details");
+ box.classList.add("show");
+ box.innerHTML=`<h2>${s.ar} – ${s.name}</h2><p><strong>الموقع:</strong> ${s.place}</p><p><strong>طريقة كسب السمعة:</strong> ${s.method}</p><div class="table-wrap"><table><thead><tr><th>الرتبة</th><th>السمعة المطلوبة</th><th>التضحية / متطلبات الترقية</th></tr></thead><tbody>${rankRows(name)}</tbody></table></div><p class="small">${s.status}. الخانات الموسومة بالمراجعة غير معتمدة ولا ينبغي اعتبارها متطلبات نهائية.</p>`;
+ document.querySelectorAll(".card").forEach(c=>c.classList.toggle("active",c.dataset.name===name));
+ box.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function filterCards(){
+ const q=document.getElementById("search").value.toLowerCase(), f=document.getElementById("filter").value;
+ render(syndicates.filter(s=>(f==="all"||s.type===f)&&(s.name.toLowerCase().includes(q)||s.ar.includes(q)||s.place.toLowerCase().includes(q))));
+}
+document.getElementById("search").addEventListener("input",filterCards);
+document.getElementById("filter").addEventListener("change",filterCards);
+render(syndicates);
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d218e6552f884a3c8844a413f642e78c"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
